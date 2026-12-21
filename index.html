@@ -112,6 +112,8 @@ main{padding:16px}
 .hotel button.need{background:#ffd166;color:#000;border-radius:8px;padding:6px 12px;text-decoration:none;font-weight:500}
 #cloud{background:#ffffff1f!important;border-radius:8px!important;padding:6px 10px!important;text-decoration:none!important;color:#fff!important}#cloud.cwarn{background:#ffd166!important;color:#000!important}#cloud[hidden]{display:none}
 #cdlg ol{padding-inline-start:20px;font-size:14px;margin:6px 0}#cdlg li{margin:5px 0}#cdlg #cnew[hidden]{display:none}#cdlg #cdis[hidden]{display:none}
+.hotel .wabtn{background:#25D366;color:#04140e;border-radius:8px;padding:6px 12px;text-decoration:none;font-weight:500;display:inline-flex;align-items:center;min-height:36px}
+.inframe .top-only{display:none}
 .acts .del{color:#c0392b;border-color:light-dark(#f0c4bd,#5a2a24)}
 #gone{margin-top:12px;font-size:14px}#gone summary{cursor:pointer;color:var(--mute);padding:8px 0;min-height:40px}
 #gone .gr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
@@ -171,7 +173,10 @@ footer{padding:16px;font-size:13px;color:var(--mute)}
     <span id="haddr"></span>
     <a id="hnav" href="#" target="_blank" rel="noopener">ניווט למלון</a>
     <button id="hedit" type="button">לא המיקום הנכון? תקן</button>
+    <button id="hreset" type="button" class="need" hidden></button>
     <button id="cloud" type="button" hidden></button>
+    <a id="wa" class="wabtn" href="#" target="_blank" rel="noopener">שלח את הרשימה בוואטסאפ</a>
+    <button id="wain" class="top-only" type="button">קיבלתי רשימה</button>
   </div>
 </div></header>
 
@@ -225,6 +230,16 @@ footer{padding:16px;font-size:13px;color:var(--mute)}
 <footer><div class="wrap">המרחקים הם הערכה: קו אוויר עם תוספת לרחובות, בקצב הליכה רגיל. לזמן מדויק לחצו על "מסלול". נתוני המפה והמיקומים של המסעדות: © OpenStreetMap contributors דרך Overture Maps (דצמבר 2026). כדאי לוודא שעות פתיחה בגוגל מפות.</div></footer>
 
 <div id="toast" role="status" hidden></div>
+<dialog id="shdlg">
+  <form method="dialog">
+    <h2>רשימה שקיבלתם</h2>
+    <p id="shtxt" class="note"></p>
+    <div class="row">
+      <button class="btn" id="shok" type="button">הוסף לרשימה שלי</button>
+      <button class="btn lt" type="submit" value="cancel" style="border:1px solid var(--line)">לא עכשיו</button>
+    </div>
+  </form>
+</dialog>
 <dialog id="cdlg">
   <form method="dialog">
     <h2>שמירה בענן</h2>
@@ -330,7 +345,7 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 const SYNCK={'bp-saved':1,'bp-hidden':1,'bp-done':1,'bp-loc':1,'bp-hotel':1};
-const sv=(k,v)=>{try{if(SYNCK[k])stamp(k,v);localStorage.setItem(k,JSON.stringify(v));if(SYNCK[k])cLater()}catch(e){}};
+const sv=(k,v)=>{try{if(SYNCK[k])stamp(k,v);localStorage.setItem(k,JSON.stringify(v));if(SYNCK[k]){cLater();waLater()}}catch(e){}};
 let hotel=ld('bp-hotel',null)||HOTEL0||CITY0, over=ld('bp-loc',{}), done=ld('bp-done',{}), hidden=ld('bp-hidden',{}), lastDel=null, filt='all', sel=null, map=null, marks={}, hmark=null, pmark=null, popup=null;
 const pos=x=>over[x.id]||x.p;
 
@@ -973,6 +988,46 @@ if(cloudOK){
   cShow();cSync();
 }
 try{navigator.storage?.persist?.().catch(()=>{})}catch(e){}
+/* ---------- share the list in WhatsApp: the whole list travels inside the link, no account needed ---------- */
+var waT=0,waSeq=0,waText='',shPending=null;
+const SITE=inFrame?GPSURL:location.origin+location.pathname;
+document.documentElement.classList.toggle('inframe',inFrame);
+function b64u(u){let r='';for(let i=0;i<u.length;i+=0x8000)r+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(r).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function ub64(s){const b=atob(s.replace(/-/g,'+').replace(/_/g,'/')),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+async function zip(s){const u=new TextEncoder().encode(s);if(!window.CompressionStream)return'j'+b64u(u);
+  return'z'+b64u(new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer()))}
+async function unzip(s){const u=ub64(s.slice(1));if(s[0]==='j')return new TextDecoder().decode(u);
+  return new TextDecoder().decode(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer())}
+function docCount(d){const n=k=>Object.keys((d.data||{})[k]||{}).length;return{s:n('bp-saved'),v:n('bp-done'),h:n('bp-hidden')}}
+async function waLink(){
+  const my=++waSeq,d=localDoc(),z=await zip(JSON.stringify(d));if(my!==waSeq)return;
+  const c=docCount(d),parts=[c.s&&'שמורים: '+c.s,c.v&&'ביקרנו: '+c.v,c.h&&'נמחקו: '+c.h].filter(Boolean);
+  waText=`הרשימה שלנו לבודפשט 🗺️${parts.length?' ('+parts.join(', ')+')':''}\nלחצו על הקישור כדי להוסיף אותה לאתר:\n${SITE}#share=${z}`;
+  $('wa').href='https://wa.me/?text='+encodeURIComponent(waText);
+}
+function waLater(){clearTimeout(waT);waT=setTimeout(()=>waLink().catch(()=>{}),300)}
+$('wa').addEventListener('click',e=>{
+  if(!waText){e.preventDefault();return}
+  if($('wa').href.length>6000&&navigator.share){e.preventDefault();navigator.share({text:waText}).catch(()=>{})}
+});
+async function shareIn(s){
+  let d=null;try{d=JSON.parse(await unzip(s))}catch(e){}
+  if(!d||!d.data){toast('הקישור הזה לא שלם. בקשו שישלחו אותו שוב.');return}
+  const c=docCount(d);shPending=d;
+  $('shtxt').textContent=`ברשימה שקיבלתם: שמורים ${c.s} · ביקרנו ${c.v} · נמחקו ${c.h}. מה שכבר יש אצלכם נשאר, ומה שחדש נוסף. אם אותו מקום השתנה אצל שניכם, השינוי האחרון קובע.`;
+  const g=$('shdlg');g.showModal?g.showModal():g.setAttribute('open','');
+}
+$('shok').addEventListener('click',()=>{
+  if(shPending){applyDoc(mergeDoc(localDoc(),shPending));shPending=null;cLater();waLater();toast('הרשימה נוספה ✓')}
+  $('shdlg').close();
+});
+function shareFromHash(){const m=location.hash.match(/#share=([jz][A-Za-z0-9_-]+)/);if(!m)return;
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}shareIn(m[1])}
+addEventListener('hashchange',shareFromHash);
+$('wain').addEventListener('click',()=>{const v=prompt('הדביקו כאן את הקישור שקיבלתם בוואטסאפ');if(!v)return;
+  const m=v.match(/#share=([jz][A-Za-z0-9_-]+)/);if(m)shareIn(m[1]);else toast('לא מצאתי רשימה בקישור הזה')});
+waLater();shareFromHash();
+
 
 function delPlace(id){
   const x=ALL().find(z=>z.id===id);if(!x)return;
@@ -999,7 +1054,9 @@ function openDlg(k){dkey=k;const x=ALL().find(p=>p.id===k);$('dtitle').textConte
 $('hedit').addEventListener('click',()=>openDlg('hotel'));
 $('dform').addEventListener('submit',e=>{
   if(e.submitter&&e.submitter.value==='cancel')return;
-  const p=parse($('dinp').value);
+  const raw=$('dinp').value;
+  if(/google\.[a-z.]+\/maps|goo\.gl/i.test(raw)&&!/!3d-?\d/.test(raw)){e.preventDefault();$('derr').textContent='בקישור הזה יש רק את מרכז המפה, לא את המקום עצמו. בגוגל מפות לחצו על המקום, ואז שתפו והעתיקו שוב, או הדביקו קואורדינטות.';return}
+  const p=parse(raw);
   if(!p){e.preventDefault();$('derr').textContent='לא זיהיתי קואורדינטות בבודפשט. נסו פורמט כמו 47.4950, 19.0537';return}
   if(dkey==='hotel'){hotel=p;sv('bp-hotel',p);hdr();setHotel()}else{over[dkey]=p;sv('bp-loc',over)}
   nav();render();
@@ -1012,7 +1069,9 @@ $('dgeo').addEventListener('click',async()=>{$('derr').textContent='מחפש מ�
 function nav(){$('hnav').href=gdir(H(),'walking','')}
 function hdr(){const u=ld('bp-hotel',null),set=!!(u||HOTEL0);$('hname').textContent=HNAME;
   $('haddr').textContent=u?'מיקום שקבעתם: '+u.map(n=>n.toFixed(5)).join(', '):HOTEL0?HADDR:'עוד לא קבעתם איפה המלון, אז המרחקים כרגע מכיכר Deák';
-  $('hedit').textContent=set?'לא המיקום הנכון? תקן':'קבעו את מיקום המלון';$('hedit').classList.toggle('need',!set)}
+  $('hedit').textContent=set?'לא המיקום הנכון? תקן':'קבעו את מיקום המלון';$('hedit').classList.toggle('need',!set);
+  $('hreset').hidden=!(u&&HOTEL0&&hav(u,HOTEL0)>60);if(HOTEL0)$('hreset').textContent='חזרה למיקום המקורי ('+HADDR.split(',')[0]+')'}
+$('hreset').addEventListener('click',()=>{hotel=HOTEL0;sv('bp-hotel',null);hdr();setHotel();nav();render()});
 hdr();
 $('hico').innerHTML=ico('hotel',26);
 nav();render();
