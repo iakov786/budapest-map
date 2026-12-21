@@ -130,7 +130,8 @@ main{padding:16px}
 .item.sel{outline:3px solid var(--em2)}
 .item.done{opacity:.55}
 .num{width:30px;height:30px;border-radius:50%;color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
-.pic{position:relative;width:52px;height:52px;border-radius:14px;background:light-dark(#fff1e8,#2b1d16);display:grid;place-items:center}
+.pic{position:relative;width:52px;height:52px;border-radius:14px;background:light-dark(#f2f5f4,#1d2a25);display:grid;place-items:center;border:3px solid transparent}
+.pic .emo{line-height:1}
 .pic i{position:absolute;bottom:-4px;inset-inline-start:-4px;font-style:normal;font-size:11px;font-weight:700;background:var(--food);color:#fff;border-radius:99px;min-width:20px;height:20px;display:grid;place-items:center;border:2px solid var(--card)}
 .item h3{margin:0;font-size:17px;line-height:1.25}
 .meta{font-size:13px;color:var(--mute)}
@@ -144,13 +145,15 @@ main{padding:16px}
 .acts .web{border-color:var(--sight);color:light-dark(#1f56b0,#8db4ff);font-weight:500}
 .acts .go{background:var(--em2);border-color:var(--em2);color:light-dark(#fff,#04140e);font-weight:500}
 .warn{font-size:12px;color:var(--food)}
-.mk{display:grid;place-items:center;border-radius:50%;cursor:pointer;box-shadow:0 1px 4px #0005;border:2.5px solid #fff;color:#fff;font:700 12px Rubik,sans-serif;width:26px;height:26px;padding:0}
-.mk.f{background:#fff;width:34px;height:34px}
+.mk{display:grid;place-items:center;border-radius:50%;cursor:pointer;box-shadow:0 1px 4px #0006;border:3px solid #fff;background:#fff;color:#222;font:700 12px Rubik,sans-serif;width:36px;height:36px;padding:0;overflow:hidden}
+.mk.cat{border-width:5px;width:42px;height:42px}
+.mk .emo{line-height:1;display:block}
 .mk.h{background:#fff;width:50px;height:50px;border:3.5px solid var(--em)}
 .mk.pin{background:#ffd166;border-color:#000;width:22px;height:22px}
 .mk.done{opacity:.5}
-.mk.on{width:38px;height:38px;font-size:15px;z-index:3}
-.mk.f.on{width:46px;height:46px}
+.mk.on{width:50px;height:50px;z-index:3}
+.mk.cat.on{width:54px;height:54px}
+.picking .maplibregl-canvas{cursor:crosshair}
 .maplibregl-popup-content{font:14px/1.4 Rubik,sans-serif;direction:rtl;border-radius:12px;padding:10px 12px;color:#0f1f1a;min-width:190px}
 .maplibregl-popup-content b{font-size:15px;display:block}
 .maplibregl-popup-content a{display:inline-block;margin-top:6px;margin-inline-end:6px;background:#0a7a55;color:#fff;border-radius:8px;padding:6px 10px;text-decoration:none}
@@ -162,6 +165,35 @@ dialog::backdrop{background:#0008}
 dialog input{width:100%;font-size:16px;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);margin:8px 0}
 dialog h2{margin:0 0 4px;font-size:20px}
 footer{padding:16px;font-size:13px;color:var(--mute)}
+.ctag{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px;margin-top:4px}
+.dchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.cchip i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--cc);margin-inline-end:6px;vertical-align:-1px;box-shadow:0 0 0 1px #0002}
+.cchip small{opacity:.75}
+.cchip[aria-pressed=true]{background:var(--cc);border-color:var(--cc);color:var(--ct)}
+.cchip[aria-pressed=true] i{box-shadow:0 0 0 2px var(--ct)}
+.cmgr{border-style:dashed!important;color:var(--em2)}
+.dayhead{border-inline-start:6px solid;background:var(--card);border-radius:10px;padding:10px 12px;font-size:16px}
+#legend{display:contents}
+dialog.wide{max-width:560px}
+#icgrid{max-height:58vh;overflow:auto;margin:8px 0}
+#icgrid h3{font-size:14px;margin:12px 0 6px;color:var(--mute)}
+.icg{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px}
+.icg button{height:46px;border:1px solid var(--line);background:var(--bg);border-radius:10px;cursor:pointer;display:grid;place-items:center;padding:0}
+.icg button[aria-pressed=true]{outline:3px solid var(--em2);outline-offset:1px}
+.crow{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:8px 0}
+.crow1{display:flex;gap:8px;align-items:center}
+.crow1>i{width:20px;height:20px;border-radius:50%;flex:none;box-shadow:0 0 0 1px #0003}
+dialog .crow1 input{margin:4px 0;padding:9px}
+.cdel,#cmnew,#cmquick button,.pcb{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:42px;cursor:pointer;font:inherit;flex:none}
+.cdel{color:#c62828}
+.sw{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.sw button{width:32px;height:32px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+#cmquick{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+#pclist{display:grid;gap:6px;margin:10px 0}
+.pcb{display:flex;align-items:center;gap:10px;width:100%;text-align:start;font-size:16px}
+.pcb i{width:18px;height:18px;border-radius:50%;background:var(--cc);flex:none}
+.pcb[aria-pressed=true]{outline:3px solid var(--em2);font-weight:700}
 :focus-visible{outline:3px solid #ffd166;outline-offset:2px}
 </style>
 </head>
@@ -187,7 +219,7 @@ footer{padding:16px;font-size:13px;color:var(--mute)}
     <button class="btn" id="qgo" type="button">חפש</button>
   </div>
   <div class="res" id="res"></div>
-  <div class="hint">אפשר לחפש באנגלית/הונגרית לפי שם (גם בלי סימני ניקוד הונגריים) או בעברית לפי סוג (פיצה, בר, בית קפה, כספומט). לחיצה על המפה מראה מרחק מהמלון.</div>
+  <div class="hint">אפשר לחפש באנגלית/הונגרית לפי שם (גם בלי סימני ניקוד הונגריים) או בעברית לפי סוג (פיצה, בר, בית קפה, כספומט). כדי לבדוק מרחק לנקודה כלשהי: הכפתור "📍 בדיקת מרחק לנקודה" מתחת למפה.</div>
 </div></section>
 
 <main><div class="wrap grid">
@@ -213,14 +245,14 @@ footer{padding:16px;font-size:13px;color:var(--mute)}
       <button type="button" id="home">חזרה למלון</button>
       <button type="button" id="b3d" aria-pressed="false">תלת־ממד</button>
       <button type="button" id="bcity">כל בודפשט</button>
-      <span><i class="dot" style="background:var(--sight)"></i>אטרקציה</span>
-      <span><i class="dot" style="background:var(--food)"></i>אוכל</span>
-      <span><i class="dot" style="background:var(--other)"></i>אחר</span>
-      <span><i class="dot" style="background:#c98a00"></i>שמורים שלי</span>
+      <button type="button" id="bpick" aria-pressed="false">📍 בדיקת מרחק לנקודה</button>
+      <button type="button" data-mgr="1">🎨 ימים וצבעים</button>
+      <span id="legend"></span>
       <span>עיגולים: 10 / 20 / 30 דק' הליכה · קו סגול: גבול רובע</span>
     </div>
   </div>
   <div>
+    <div class="dchips" id="dchips" role="toolbar" aria-label="ימים וקטגוריות"></div>
     <div class="chips" id="chips" role="toolbar" aria-label="סינון"></div>
     <div class="list" id="list"></div>
     <div id="gone"></div>
@@ -260,6 +292,41 @@ footer{padding:16px;font-size:13px;color:var(--mute)}
       <button class="btn" id="csave" type="button">שמור וחבר</button>
       <button class="btn lt" id="cdis" type="button" style="border:1px solid var(--line)">ניתוק</button>
       <button class="btn lt" type="submit" value="cancel" style="border:1px solid var(--line)">סגור</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="icdlg" class="wide">
+  <form method="dialog">
+    <h2 id="ictitle">אייקון</h2>
+    <div class="meta">בחרו אייקון. הוא יופיע במפה וברשימה.</div>
+    <div id="icgrid"></div>
+    <div class="row">
+      <button class="btn lt" id="icdef" type="button" style="border:1px solid var(--line)">ברירת מחדל</button>
+      <button class="btn lt" type="submit" value="cancel" style="border:1px solid var(--line)">סגור</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="pcdlg">
+  <form method="dialog">
+    <h2 id="pctitle">לאיזה יום?</h2>
+    <div id="pclist"></div>
+    <div class="row">
+      <button class="btn" id="pcmgr" type="button">הוספה / עריכה של ימים וצבעים</button>
+      <button class="btn lt" type="submit" value="cancel" style="border:1px solid var(--line)">סגור</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="catdlg">
+  <form method="dialog">
+    <h2>ימים וקטגוריות</h2>
+    <p class="meta">לכל יום יש צבע. מקום שתשייכו ליום יקבל מסגרת בצבע הזה במפה, וגם יופיע ברשימה של אותו יום (הכפתורים מעל הרשימה).</p>
+    <div id="cmlist"></div>
+    <b>הוספה מהירה של ימים:</b>
+    <div id="cmquick"></div>
+    <b>או קטגוריה משלכם:</b>
+    <div class="crow1"><input id="cmname" autocomplete="off" placeholder="למשל: ערב רומנטי, אם יהיה זמן"><button type="button" id="cmnew">הוסף</button></div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn" id="cmdone" type="button">סיימתי</button>
     </div>
   </form>
 </dialog>
@@ -344,9 +411,9 @@ const COL={s:'#2f6fd6',f:'#e0663a',o:'#8a55c9',v:'#c98a00'};
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
-const SYNCK={'bp-saved':1,'bp-hidden':1,'bp-done':1,'bp-loc':1,'bp-hotel':1};
+const SYNCK={'bp-saved':1,'bp-hidden':1,'bp-done':1,'bp-loc':1,'bp-hotel':1,'bp-cats':1,'bp-pcat':1,'bp-icon':1};
 const sv=(k,v)=>{try{if(SYNCK[k])stamp(k,v);localStorage.setItem(k,JSON.stringify(v));if(SYNCK[k]){cLater();waLater()}}catch(e){}};
-let hotel=ld('bp-hotel',null)||HOTEL0||CITY0, over=ld('bp-loc',{}), done=ld('bp-done',{}), hidden=ld('bp-hidden',{}), lastDel=null, filt='all', sel=null, map=null, marks={}, hmark=null, pmark=null, popup=null;
+let hotel=ld('bp-hotel',null)||HOTEL0||CITY0, over=ld('bp-loc',{}), done=ld('bp-done',{}), hidden=ld('bp-hidden',{}), cats=ld('bp-cats',{}), pcat=ld('bp-pcat',{}), uicon=ld('bp-icon',{}), pickPt=false, lastDel=null, filt='all', sel=null, map=null, marks={}, hmark=null, pmark=null, popup=null;
 const pos=x=>over[x.id]||x.p;
 
 function parse(s){
@@ -365,19 +432,90 @@ const gplace=x=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComp
 const gdest=x=>pos(x)&&(over[x.id]||!x.q)?pos(x).join(','):x.q+', Budapest';
 
 const FL=[['all','הכל'],['v','שמורים שלי'],['near','עד 15 דק\''],['s','אטרקציות'],['f','אוכל'],['o','אחר'],['todo','עוד לא ביקרנו']];
-$('chips').innerHTML=FL.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${k===filt}">${l}</button>`).join('');
-$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;filt=b.dataset.f;for(const c of $('chips').children)c.setAttribute('aria-pressed',c===b);render()});
+const chipClick=e=>{const b=e.target.closest('.chip');if(!b||b.dataset.mgr)return;filt=b.dataset.f;render();
+  if(filt.startsWith('c:')&&map){const P2=rows().map(r=>r.p).filter(Boolean);if(P2.length){const b2=new maplibregl.LngLatBounds();P2.forEach(q=>b2.extend(ll(q)));map.fitBounds(b2,{padding:70,maxZoom:16,duration:700})}}};
+$('chips').addEventListener('click',chipClick);$('dchips').addEventListener('click',chipClick);
+
+/* ---------- icons you choose + days / categories (frame colour on the map, own list per day) ---------- */
+const PAL=['#e53935','#fb8c00','#fdd835','#43a047','#00acc1','#1e88e5','#3949ab','#8e24aa','#d81b60','#6d4c41','#212121','#9e9e9e'];
+const ink=h=>{const n=parseInt(String(h).slice(1),16);return((n>>16)*299+(n>>8&255)*587+(n&255)*114)/1000>150?'#111':'#fff'};
+const DAYS=['יום ראשון','יום שני','יום שלישי','יום רביעי','יום חמישי','יום שישי','יום שבת'];
+const DEFI={vaci:'🛍️',basil:'⛪',jew:'🕍',golf:'⛳',opera:'🎭',shoes:'👞',parl:'🏛️',moon:'🌙',market:'🧺',chain:'🌉',siklo:'🚞',castle:'🏰',bast:'🏯',cruise:'🛳️',wheel:'🎡',gerard:'🌄',libego:'🚡',gell:'⛰️',park:'🌳',zoo:'🦁',ice:'⛸️',photo:'📸'};
+const ICG=[
+ ['של האתר',['ic:pizza','ic:burger','ic:sushi','ic:chick','ic:pasta','ic:steak','ic:food','ic:drink','ic:shop','ic:sight','ic:spa','ic:stay','ic:pin','ic:street']],
+ ['אוכל',[...'🍕🍔🌭🍟🥙🌮🌯🥗🍝🍜🍲🥘🍛🍣🍱🥟🍤🍗🍖🥩🥓🍳🥞🧇🥐🥖🥨🧀🥪🫓🍰🎂🧁🍩🍪🍫🍦🍨🍧🥧🍎🍓🍉🍇']],
+ ['שתייה',[...'☕🍵🧋🥤🍺🍻🍷🥂🍸🍹🥃🍾🧃🥛']],
+ ['אטרקציות',['🏛️','⛪','🕍','🕌','🏰','🏯','🗼','🎡','🎢','🎠','🌉','⛲','🗿','🏟️','🎭','🎨','🖼️','🎼','🎻','🎬','📸','🔭','🎪','🎳','⛳','⛸️','🎯','🎮','🧩','🎲','🎤','🎧','🕹️']],
+ ['טבע ונוף',['🌳','🌲','🌴','🌷','🌹','🌻','🌸','🍁','🏞️','⛰️','🏔️','🌄','🌅','🌇','🌃','🌊','🏝️','🦆','🦁','🐘','🦒','🐻','🐒','🦜','🐟','🐴','🌙','☀️','❄️']],
+ ['ספא ורחצה',['♨️','🛁','🧖','🏊','💆','🧴','💅','💈']],
+ ['קניות',['🛍️','🛒','🏬','🏪','🧺','🎁','👗','👟','👜','💄','💍','🧸','📚','💐','🕶️','⌚']],
+ ['תחבורה',['🚇','🚊','🚋','🚌','🚎','🚕','🚲','🛴','🚶','⛴️','🛳️','🚤','🚡','🚠','🚞','🚆','✈️','🚉','🅿️']],
+ ['שירותים',['🏨','🏦','💶','🏧','💊','🏥','🚻','🔌','📶','🧳','🔑','📮','ℹ️','🚑']],
+ ['סימנים',['⭐','🌟','❤️','💜','💙','💚','💛','🧡','🔥','✨','💎','👑','📍','📌','🚩','🏁','✅','❗','❓','🎉','🎈','💡','👍','😍','🤩','🥳','👀','💯']]
+];
+function iconOf(x){return uicon[x.id]||(x.k?'ic:'+x.k:DEFI[x.id]||'ic:'+(x.c==='f'?'food':x.c==='s'?'sight':'pin'))}
+function icoHtml(v,sz){return String(v).startsWith('ic:')&&IC[v.slice(3)]?ico(v.slice(3),sz):`<span class="emo" style="font-size:${Math.round(sz*.8)}px">${esc(v)}</span>`}
+const catOf=x=>cats[pcat[x.id]]?pcat[x.id]:null;
+const catCol=x=>{const c=catOf(x);return c?cats[c].c:''};
+const catList=()=>Object.entries(cats).sort((a,b)=>(a[1].o||0)-(b[1].o||0));
+function renderChips(){
+  if(filt.startsWith('c:')&&!cats[filt.slice(2)])filt='all';
+  const cnt={};for(const x of ALL()){const c=catOf(x);if(c)cnt[c]=(cnt[c]||0)+1}
+  $('chips').innerHTML=FL.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${k===filt}">${l}</button>`).join('');
+  $('dchips').innerHTML=catList().map(([id,c])=>`<button class="chip cchip" data-f="c:${id}" aria-pressed="${filt==='c:'+id}" style="--cc:${c.c};--ct:${ink(c.c)}"><i></i>${esc(c.n)} <small>${cnt[id]||0}</small></button>`).join('')
+    +`<button class="chip cmgr" data-mgr="1">+ ימים / קטגוריות</button>`;
+  $('legend').innerHTML=catList().length?catList().map(([,c])=>`<span><i class="dot" style="background:${c.c}"></i>${esc(c.n)}</span>`).join(''):'<span>מסגרת צבעונית סביב אייקון = יום / קטגוריה</span>';
+}
+function dlgOpen(id){const d=$(id);d.showModal?d.showModal():d.setAttribute('open','')}
+let pcFor=null,icFor=null,delArm=null;
+function openCatPick(id){pcFor=id;const x=ALL().find(z=>z.id===id);$('pctitle').textContent='לאיזה יום / קטגוריה? '+(x?x.n:'');
+  const L=catList();
+  $('pclist').innerHTML=(L.length?L.map(([cid,c])=>`<button type="button" class="pcb" data-pc="${cid}" aria-pressed="${pcat[id]===cid}" style="--cc:${c.c}"><i></i>${esc(c.n)}</button>`).join(''):'<p class="meta">עוד אין ימים או קטגוריות. הוסיפו בכפתור למטה.</p>')
+    +(L.length?`<button type="button" class="pcb" data-pc="" aria-pressed="${!pcat[id]}">בלי יום</button>`:'');
+  dlgOpen('pcdlg')}
+$('pclist').addEventListener('click',e=>{const b=e.target.closest('[data-pc]');if(!b||!pcFor)return;const c=b.dataset.pc;
+  if(c)pcat[pcFor]=c;else delete pcat[pcFor];sv('bp-pcat',pcat);render();$('pcdlg').close()});
+$('pcmgr').addEventListener('click',()=>{$('pcdlg').close();openMgr(pcFor)});
+function openIcon(id){icFor=id;const x=ALL().find(z=>z.id===id);$('ictitle').textContent='אייקון ל: '+(x?x.n:'');
+  if(!$('icgrid').childElementCount)$('icgrid').innerHTML=ICG.map(([g,L])=>`<h3>${g}</h3><div class="icg">${L.map(v=>`<button type="button" data-ic="${esc(v)}" aria-label="${esc(v)}">${icoHtml(v,30)}</button>`).join('')}</div>`).join('');
+  const cur=x?iconOf(x):'';for(const b of $('icgrid').querySelectorAll('[data-ic]'))b.setAttribute('aria-pressed',b.dataset.ic===cur);
+  dlgOpen('icdlg')}
+$('icgrid').addEventListener('click',e=>{const b=e.target.closest('[data-ic]');if(!b||!icFor)return;uicon[icFor]=b.dataset.ic;sv('bp-icon',uicon);render();$('icdlg').close()});
+$('icdef').addEventListener('click',()=>{if(icFor){delete uicon[icFor];sv('bp-icon',uicon);render()}$('icdlg').close()});
+let mgrBack=null;
+function openMgr(back){mgrBack=back||null;delArm=null;drawMgr();dlgOpen('catdlg')}
+function drawMgr(){
+  const L=catList(),used=new Set(L.map(([,c])=>c.n));
+  $('cmlist').innerHTML=L.length?L.map(([id,c])=>`<div class="crow" data-cid="${id}"><div class="crow1"><i style="background:${c.c}"></i><input class="cname" value="${esc(c.n)}" aria-label="שם"><button type="button" class="cdel" data-cdel="${id}">${delArm===id?'בטוח? למחוק':'מחק'}</button></div>
+    <div class="sw">${PAL.map(p=>`<button type="button" data-col="${p}" aria-pressed="${p===c.c}" style="background:${p}" aria-label="צבע"></button>`).join('')}</div></div>`).join(''):'<p class="meta">עוד אין. בחרו ימים למטה או הוסיפו קטגוריה משלכם.</p>';
+  $('cmquick').innerHTML=DAYS.filter(d=>!used.has(d)).map(d=>`<button type="button" data-qd="${d}">+ ${d}</button>`).join('');
+}
+function addCat(n){const L=catList(),usedC=new Set(L.map(([,c])=>c.c)),c=PAL.find(p=>!usedC.has(p))||PAL[L.length%PAL.length];
+  const id='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);cats[id]={n,c,o:Date.now()};sv('bp-cats',cats);return id}
+$('catdlg').addEventListener('click',e=>{
+  const q=e.target.closest('[data-qd]'),col=e.target.closest('[data-col]'),dl=e.target.closest('[data-cdel]');
+  if(q){addCat(q.dataset.qd);drawMgr();render()}
+  if(col){const id=col.closest('.crow').dataset.cid;cats[id]={...cats[id],c:col.dataset.col};sv('bp-cats',cats);drawMgr();render()}
+  if(dl){const id=dl.dataset.cdel;if(delArm!==id){delArm=id;drawMgr();return}
+    delete cats[id];for(const k of Object.keys(pcat))if(pcat[k]===id)delete pcat[k];sv('bp-cats',cats);sv('bp-pcat',pcat);delArm=null;drawMgr();render()}
+  if(e.target.id==='cmnew'){const n=$('cmname').value.trim()||'קטגוריה '+(catList().length+1);addCat(n);$('cmname').value='';drawMgr();render()}
+});
+$('catdlg').addEventListener('change',e=>{const i=e.target.closest('.cname');if(!i)return;const id=i.closest('.crow').dataset.cid,n=i.value.trim();if(!n)return;cats[id]={...cats[id],n};sv('bp-cats',cats);render()});
+$('cmdone').addEventListener('click',()=>{$('catdlg').close();if(mgrBack)openCatPick(mgrBack)});
+document.addEventListener('click',e=>{const c=e.target.closest('[data-cat]'),i=e.target.closest('[data-icon]'),m=e.target.closest('[data-mgr]');
+  if(c){e.preventDefault();openCatPick(c.dataset.cat)}if(i){e.preventDefault();openIcon(i.dataset.icon)}if(m){e.preventDefault();openMgr()}});
 
 function rows(){
   return ALL().map((x,i)=>({x,i,p:pos(x),w:pos(x)?walk(pos(x)):null}))
-   .filter(r=>filt==='all'||(filt==='near'?r.w&&r.w.min<=15:filt==='todo'?!done[r.x.id]:r.x.c===filt))
+   .filter(r=>filt==='all'||(filt.startsWith('c:')?pcat[r.x.id]===filt.slice(2):filt==='near'?r.w&&r.w.min<=15:filt==='todo'?!done[r.x.id]:r.x.c===filt))
    .sort((a,b)=>(a.w?a.w.m:1e9)-(b.w?b.w.m:1e9));
 }
 function render(){
-  const R=rows();
-  $('list').innerHTML=R.map(({x,i,p,w})=>`<article class="item${done[x.id]?' done':''}${sel===x.id?' sel':''}" id="it-${x.id}">
-   ${x.k?`<span class="pic">${ico(x.k,40)}<i style="background:${COL[x.c]}">${i+1}</i></span>`:`<span class="num" style="background:${COL[x.c]}">${i+1}</span>`}
-   <div><h3 dir="auto">${esc(x.n)}</h3>${x.ad?`<div class="addr">${esc(x.ad)}</div>`:''}<div class="meta">${esc(x.a)}${x.f?` · ברשימה: ${x.f} דק'`:''}${over[x.id]?' · מיקום שקבעתם':''}</div>${x.t?`<div class="note">${esc(x.t)}</div>`:''}${x.ph?`<div class="addr">☎ <a href="tel:${esc(x.ph)}">${esc(x.ph)}</a></div>`:''}</div>
+  renderChips();
+  const R=rows(),fc=filt.startsWith('c:')&&cats[filt.slice(2)];
+  $('list').innerHTML=(fc?`<div class="dayhead" style="border-color:${fc.c}"><b>${esc(fc.n)}</b> · ${R.length} מקומות</div>`:'')+R.map(({x,i,p,w})=>{const cc=catCol(x);return `<article class="item${done[x.id]?' done':''}${sel===x.id?' sel':''}" id="it-${x.id}">
+   <button type="button" class="pic" data-icon="${x.id}" aria-label="שינוי אייקון" style="cursor:pointer;padding:0;border-color:${cc||'transparent'}">${icoHtml(iconOf(x),36)}</button>
+   <div><h3 dir="auto">${esc(x.n)}</h3>${cc?`<span class="ctag" style="background:${cc};color:${ink(cc)}">${esc(cats[catOf(x)].n)}</span>`:''}${x.ad?`<div class="addr">${esc(x.ad)}</div>`:''}<div class="meta">${esc(x.a)}${x.f?` · ברשימה: ${x.f} דק'`:''}${over[x.id]?' · מיקום שקבעתם':''}</div>${x.t?`<div class="note">${esc(x.t)}</div>`:''}${x.ph?`<div class="addr">☎ <a href="tel:${esc(x.ph)}">${esc(x.ph)}</a></div>`:''}</div>
    <div class="dist">${w?`<div class="m">${w.min}</div><div class="k">דק' הליכה</div><div class="k">${km(w.m)}</div>`:`<div class="k">אין מיקום</div>`}</div>
    <div class="acts">
     <button type="button" class="go" data-route="${x.id}">מסלול מהמלון</button>
@@ -386,9 +524,11 @@ function render(){
     <a href="${esc(gplace(x))}" target="_blank" rel="noopener">גוגל: שעות וביקורות</a>
     <button type="button" data-route="${x.id}" data-mode="transit">תחבורה ציבורית</button>
     <button type="button" data-set="${x.id}">${p?'תקן מיקום':'קבע מיקום'}</button>
+    <button type="button" data-cat="${x.id}">📅 ${cc?'החלף יום':'שיוך ליום'}</button>
+    <button type="button" data-icon="${x.id}">אייקון</button>
     <button type="button" data-done="${x.id}">${done[x.id]?'✓ ביקרנו':'סמן כביקרנו'}</button>
     <button type="button" class="del" data-del="${x.id}">מחק</button>
-   </div></article>`).join('')||'<p class="meta">אין מקומות בסינון הזה.</p>';
+   </div></article>`}).join('')||(fc?'<p class="meta">עוד אין מקומות ביום הזה. בכרטיס של מקום לחצו "📅 שיוך ליום".</p>':'<p class="meta">אין מקומות בסינון הזה.</p>');
   const H=P.filter(x=>hidden[x.id]);
   $('gone').innerHTML=H.length?`<details><summary>מקומות שמחקתם מהרשימה (${H.length})</summary>${H.map(x=>`<div class="gr"><span dir="auto">${esc(x.n)}</span><button type="button" data-restore="${x.id}">החזר</button></div>`).join('')}<button type="button" data-restore="__all">החזר הכל</button></details>`:'';
   syncMarks();
@@ -401,8 +541,10 @@ $('list').addEventListener('click',e=>{
 });
 
 /* ---------- map ---------- */
+function setPick(on){pickPt=on;$('bpick').setAttribute('aria-pressed',on);$('map').classList.toggle('picking',on);if(on){toast('לחצו על המקום במפה כדי לראות מרחק מהמלון');const r=$('map').getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)document.querySelector('.mapbox').scrollIntoView({behavior:'smooth',block:'start'})}}
+$('bpick').addEventListener('click',()=>setPick(!pickPt));
 const ll=p=>[p[1],p[0]];
-function popHtml(x){const w=walk(pos(x));return `<b>${esc(x.n)}</b>${x.ad?`<div style="direction:ltr;text-align:right">${esc(x.ad)}</div>`:''}<div>${w.min} דק' הליכה · ${km(w.m)}</div><button type="button" data-route="${esc(x.id)}">מסלול</button><button type="button" class="lt" data-route="${esc(x.id)}" data-mode="transit">תחבורה ציבורית</button>${(x.w||[]).slice(0,1).map(([l,u])=>`<a class="lt" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join('')}<button type="button" class="lt" data-del="${esc(x.id)}">מחק</button>`}
+function popHtml(x){const w=walk(pos(x));return `<b>${esc(x.n)}</b>${x.ad?`<div style="direction:ltr;text-align:right">${esc(x.ad)}</div>`:''}<div>${w.min} דק' הליכה · ${km(w.m)}</div><button type="button" data-route="${esc(x.id)}">מסלול</button><button type="button" class="lt" data-route="${esc(x.id)}" data-mode="transit">תחבורה ציבורית</button>${(x.w||[]).slice(0,1).map(([l,u])=>`<a class="lt" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join('')}<button type="button" class="lt" data-cat="${esc(x.id)}">📅 ${catOf(x)?esc(cats[catOf(x)].n):'שיוך ליום'}</button><button type="button" class="lt" data-icon="${esc(x.id)}">אייקון</button><button type="button" class="lt" data-del="${esc(x.id)}">מחק</button>`}
 function show(id,scroll){
   const x=ALL().find(p=>p.id===id);if(!x||!pos(x))return;sel=id;render();
   if(map){map.flyTo({center:ll(pos(x)),zoom:Math.max(map.getZoom(),16),essential:true});openPop(ll(pos(x)),popHtml(x));
@@ -420,8 +562,9 @@ function syncMarks(){
       el.addEventListener('click',ev=>{ev.stopPropagation();sel=x.id;render();openPop(ll(pos(x)),popHtml(x));const it=$('it-'+x.id);if(it&&innerWidth>=900)it.scrollIntoView({behavior:'smooth',block:'center'})});
       m=marks[x.id]=new maplibregl.Marker({element:el}).setLngLat(ll(p)).addTo(map)}
     const el=m.getElement();m.setLngLat(ll(p));
-    el.classList.toggle('f',!!x.k);el.classList.toggle('done',!!done[x.id]);el.classList.toggle('on',sel===x.id);el.classList.add('mk');
-    if(x.k){el.innerHTML=ico(x.k,sel===x.id?32:24);el.style.borderColor=COL[x.c]}else{el.textContent=i+1;el.style.background=COL[x.c]}
+    const cc=catCol(x),ic=iconOf(x),on=sel===x.id,key=ic+'|'+on;
+    el.classList.add('mk');el.classList.toggle('done',!!done[x.id]);el.classList.toggle('on',on);el.classList.toggle('cat',!!cc);
+    el.style.borderColor=cc||'#fff';if(el.dataset.ic!==key){el.innerHTML=icoHtml(ic,on?32:22);el.dataset.ic=key}
   });
 }
 function rings(){
@@ -453,7 +596,7 @@ async function initMap(){
   const el=document.createElement('div');el.className='mk h';el.innerHTML=ico('hotel',32);el.title='המלון';
   el.addEventListener('click',ev=>{ev.stopPropagation();openPop(ll(hotel),'<b>'+esc(HNAME)+'</b>'+(HADDR&&!ld('bp-hotel',null)?'<div style="direction:ltr;text-align:right">'+esc(HADDR)+'</div>':''))});
   hmark=new maplibregl.Marker({element:el}).setLngLat(ll(hotel)).addTo(map);
-  map.on('click',e=>{const p=[e.lngLat.lat,e.lngLat.lng];if(NAV){if(navPickMe){navPickMe=false;$('nvme').setAttribute('aria-pressed','false');navPos(p,'tap')}return}if(pickO){pickO=false;oPt=p;rorig='pin';routeTo(rdest);return}$('q').value=p.map(n=>n.toFixed(5)).join(', ');calc(true)});
+  map.on('click',e=>{const p=[e.lngLat.lat,e.lngLat.lng];if(NAV){if(navPickMe){navPickMe=false;$('nvme').setAttribute('aria-pressed','false');navPos(p,'tap')}return}if(pickO){pickO=false;oPt=p;rorig='pin';routeTo(rdest);return}if(!pickPt)return;setPick(false);$('q').value=p.map(n=>n.toFixed(5)).join(', ');calc(true)});
   const zc=()=>{const z=map.getZoom(),c=$('map').classList;c.toggle('zmid',z<14);c.toggle('zfar',z<11.8);c.toggle('zcity',z<13.2)};
   map.on('zoom',zc);zc();
   const data={};
@@ -935,14 +1078,14 @@ function stamp(k,v){const M=ld('bp-meta',{}),o=toMap(k,ld(k,null)),n=toMap(k,v),
   for(const i of new Set([...Object.keys(o),...Object.keys(n)]))if(canon(o[i])!==canon(n[i]))mk[i]=t;localStorage.setItem('bp-meta',JSON.stringify(M))}
 function localDoc(){const d={};for(const k of SYNC)d[k]=toMap(k,ld(k,null));return{v:1,data:d,meta:ld('bp-meta',{})}}
 function mergeDoc(A,B){const o={v:1,data:{},meta:{}};
-  for(const k of SYNC){const da=A.data[k]||{},db=(B.data||{})[k]||{},ma=A.meta[k]||{},mb=(B.meta||{})[k]||{},D={},M={};
+  for(const k of new Set([...SYNC,...Object.keys(A.data||{}),...Object.keys(B.data||{})])){const da=A.data[k]||{},db=(B.data||{})[k]||{},ma=A.meta[k]||{},mb=(B.meta||{})[k]||{},D={},M={};
     for(const i of new Set([...Object.keys(da),...Object.keys(db),...Object.keys(ma),...Object.keys(mb)])){const ta=ma[i]||0,tb=mb[i]||0,v=tb>ta?db[i]:da[i];if(v!==undefined)D[i]=v;if(ta||tb)M[i]=Math.max(ta,tb)}
     o.data[k]=D;o.meta[k]=M}
   return o}
 function applyDoc(m){
   if(canon(m)===canon(localDoc()))return;
   for(const k of SYNC)localStorage.setItem(k,JSON.stringify(fromMap(k,m.data[k],m.meta[k]||{})));localStorage.setItem('bp-meta',JSON.stringify(m.meta));
-  hidden=ld('bp-hidden',{});done=ld('bp-done',{});over=ld('bp-loc',{});hotel=ld('bp-hotel',null)||HOTEL0||CITY0;hdr();setHotel();render();
+  hidden=ld('bp-hidden',{});done=ld('bp-done',{});over=ld('bp-loc',{});cats=ld('bp-cats',{});pcat=ld('bp-pcat',{});uicon=ld('bp-icon',{});hotel=ld('bp-hotel',null)||HOTEL0||CITY0;hdr();setHotel();render();
 }
 function b64e(s){const u=new TextEncoder().encode(s);let r='';for(let i=0;i<u.length;i+=0x8000)r+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(r)}
 function b64d(s){const b=atob(s.replace(/\s/g,'')),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new TextDecoder().decode(u)}
@@ -998,10 +1141,10 @@ async function zip(s){const u=new TextEncoder().encode(s);if(!window.Compression
   return'z'+b64u(new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer()))}
 async function unzip(s){const u=ub64(s.slice(1));if(s[0]==='j')return new TextDecoder().decode(u);
   return new TextDecoder().decode(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer())}
-function docCount(d){const n=k=>Object.keys((d.data||{})[k]||{}).length;return{s:n('bp-saved'),v:n('bp-done'),h:n('bp-hidden')}}
+function docCount(d){const n=k=>Object.keys((d.data||{})[k]||{}).length;return{s:n('bp-saved'),v:n('bp-done'),h:n('bp-hidden'),d:n('bp-cats')}}
 async function waLink(){
   const my=++waSeq,d=localDoc(),z=await zip(JSON.stringify(d));if(my!==waSeq)return;
-  const c=docCount(d),parts=[c.s&&'שמורים: '+c.s,c.v&&'ביקרנו: '+c.v,c.h&&'נמחקו: '+c.h].filter(Boolean);
+  const c=docCount(d),parts=[c.s&&'שמורים: '+c.s,c.v&&'ביקרנו: '+c.v,c.h&&'נמחקו: '+c.h,c.d&&'ימים/קטגוריות: '+c.d].filter(Boolean);
   waText=`הרשימה שלנו לבודפשט 🗺️${parts.length?' ('+parts.join(', ')+')':''}\nלחצו על הקישור כדי להוסיף אותה לאתר:\n${SITE}#share=${z}`;
   $('wa').href='https://wa.me/?text='+encodeURIComponent(waText);
 }
@@ -1076,7 +1219,7 @@ hdr();
 $('hico').innerHTML=ico('hotel',26);
 nav();render();
 initMap().catch(err=>{const l=$('load');if(l)l.innerHTML='<div>המפה לא נטענה ('+esc(err.message)+'). נסו לרענן.</div>'});
-addEventListener('claude:export',e=>e.detail.setRows('#list',rows().map(({x,w})=>({'מקום':x.n,'כתובת':x.ad||'','אזור':x.a,'הערה':x.t||'','דקות הליכה':w?String(w.min):'','מרחק':w?km(w.m):'','אתר':(x.w||[]).map(a=>a[1]).join(' '),'טלפון':x.ph||'','ביקרנו':done[x.id]?'כן':''}))));
+addEventListener('claude:export',e=>e.detail.setRows('#list',rows().map(({x,w})=>({'מקום':x.n,'כתובת':x.ad||'','אזור':x.a,'הערה':x.t||'','דקות הליכה':w?String(w.min):'','מרחק':w?km(w.m):'','אתר':(x.w||[]).map(a=>a[1]).join(' '),'טלפון':x.ph||'','יום / קטגוריה':catOf(x)?cats[catOf(x)].n:'','ביקרנו':done[x.id]?'כן':''}))));
 }
 </script>
 
