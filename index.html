@@ -12,7 +12,7 @@
 <title>בודפשט – המפה שלנו</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css" integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f4f7f5,#0b1512);--card:light-dark(#fff,#13211d);--ink:light-dark(#0f1f1a,#e6f2ed);--mute:light-dark(#5b6d66,#93a8a0);--line:light-dark(#dde6e2,#22352f);--em:#0a7a55;--em2:light-dark(#0a7a55,#2fc48f);--emd:#064e37;--food:#e0663a;--sight:#2f6fd6;--other:#8a55c9}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -110,6 +110,8 @@ main{padding:16px}
 #bme{display:grid;place-items:center;color:#333}#bme[aria-pressed=true]{color:#1a73e8}
 .nogeo .geo-only{display:none}
 .hotel button.need{background:#ffd166;color:#000;border-radius:8px;padding:6px 12px;text-decoration:none;font-weight:500}
+#cloud{background:#ffffff1f!important;border-radius:8px!important;padding:6px 10px!important;text-decoration:none!important;color:#fff!important}#cloud.cwarn{background:#ffd166!important;color:#000!important}#cloud[hidden]{display:none}
+#cdlg ol{padding-inline-start:20px;font-size:14px;margin:6px 0}#cdlg li{margin:5px 0}#cdlg #cnew[hidden]{display:none}#cdlg #cdis[hidden]{display:none}
 .acts .del{color:#c0392b;border-color:light-dark(#f0c4bd,#5a2a24)}
 #gone{margin-top:12px;font-size:14px}#gone summary{cursor:pointer;color:var(--mute);padding:8px 0;min-height:40px}
 #gone .gr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
@@ -169,6 +171,7 @@ footer{padding:16px;font-size:13px;color:var(--mute)}
     <span id="haddr"></span>
     <a id="hnav" href="#" target="_blank" rel="noopener">ניווט למלון</a>
     <button id="hedit" type="button">לא המיקום הנכון? תקן</button>
+    <button id="cloud" type="button" hidden></button>
   </div>
 </div></header>
 
@@ -222,6 +225,29 @@ footer{padding:16px;font-size:13px;color:var(--mute)}
 <footer><div class="wrap">המרחקים הם הערכה: קו אוויר עם תוספת לרחובות, בקצב הליכה רגיל. לזמן מדויק לחצו על "מסלול". נתוני המפה והמיקומים של המסעדות: © OpenStreetMap contributors דרך Overture Maps (דצמבר 2026). כדאי לוודא שעות פתיחה בגוגל מפות.</div></footer>
 
 <div id="toast" role="status" hidden></div>
+<dialog id="cdlg">
+  <form method="dialog">
+    <h2>שמירה בענן</h2>
+    <p class="note">כל מה שאתם שומרים, מוחקים או מסמנים "ביקרנו" נשמר בטלפון, וגם במאגר של האתר ב־GitHub, לתמיד. ככה שום דבר לא הולך לאיבוד, גם אם הדפדפן נמחק או מחליפים טלפון. כל מי שפותח את האתר רואה את אותה רשימה.</p>
+    <p id="cstat" class="meta"></p>
+    <div id="cnew">
+      <b>חיבור, פעם אחת בכל טלפון:</b>
+      <ol>
+        <li><a href="https://github.com/settings/personal-access-tokens/new?name=budapest-map&amp;description=%D7%A9%D7%9E%D7%99%D7%A8%D7%94%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8&amp;target_name=iakov786&amp;expires_in=366&amp;contents=write" target="_blank" rel="noopener">לפתוח את הדף הזה ב־GitHub ↗</a> (מחוברים לחשבון)</li>
+        <li dir="auto">Repository access ← Only select repositories ← budapest-map</li>
+        <li dir="auto">Permissions ← Contents ← Read and write</li>
+        <li>Generate token, להעתיק ולהדביק כאן:</li>
+      </ol>
+    </div>
+    <input id="ctok" type="password" autocomplete="off" placeholder="github_pat_…" dir="ltr" aria-label="מפתח GitHub">
+    <div class="warn" id="cerr"></div>
+    <div class="row">
+      <button class="btn" id="csave" type="button">שמור וחבר</button>
+      <button class="btn lt" id="cdis" type="button" style="border:1px solid var(--line)">ניתוק</button>
+      <button class="btn lt" type="submit" value="cancel" style="border:1px solid var(--line)">סגור</button>
+    </div>
+  </form>
+</dialog>
 <dialog id="dlg">
   <form method="dialog" id="dform">
     <h2 id="dtitle">קבע מיקום</h2>
@@ -237,11 +263,11 @@ footer{padding:16px;font-size:13px;color:var(--mute)}
   </form>
 </dialog>
 
-<script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js" integrity="sha384-nXMl9YiLoSG5KBPTFgvxVuIqQQcqIvo0bFrvoEaGJC6r7IibIzF1S36Zbf/sKBtL" crossorigin="anonymous"></script>
 <script>
 {
-const HOTEL0=null;
-const HNAME='המלון שלנו',HADDR='',CITY0=[47.4977,19.0540],GPSURL='';
+const HOTEL0=[47.495227,19.053877];
+const HNAME='Emerald Hotel & Suites',HADDR='Városház utca 20, 1052',CITY0=[47.4977,19.0540],GPSURL='https://iakov786.github.io/budapest-map/';
 const P=[
  {id:'vaci',n:'רחוב ואצי (Váci utca)',c:'s',a:'אזור המלון',t:'רחוב קניות',f:11,p:[47.4935,19.0525],q:'Váci utca'},
  {id:'basil',w:[["אתר רשמי", "https://bazilika.biz/en"]],n:'בזיליקת סנט סטפן',c:'s',a:'אזור המלון',t:'מופע האורות שמוקרן על הבזיליקה בערב',f:8,p:[47.5009,19.0539],q:'St. Stephen\'s Basilica'},
@@ -257,6 +283,9 @@ const P=[
  {id:'castle',w:[["ויקיפדיה", "https://en.wikipedia.org/wiki/Buda_Castle"]],ph:'+3614583000',n:'הארמון המלכותי בבודה',c:'s',a:'מערבה – בודה',t:'עלייה במעלית מגניבה (פוניקולר), או ברגל',f:26,p:[47.4962,19.0397],q:'Buda Castle'},
  {id:'bast',w:[["אתר", "https://fishermansbastion.com/"], ["כנסיית מתיאש", "http://www.matyas-templom.hu/"]],ph:'+3614583030',n:'באסטיון הדייגים וכנסיית מתיאש',c:'s',a:'מערבה – בודה',t:'',f:30,p:[47.5022,19.0348],q:'Fisherman\'s Bastion'},
  {id:'cruise',w:[["אתר Legenda", "http://www.legenda.hu/"]],ph:'+36303352338',n:'שייט בדנובה',c:'s',a:'מערבה',ad:'Legenda, Jane Haining rkp. 7',t:'להזמין כרטיס מראש. הנקודה במפה היא רציף Legenda, וכל חברה יוצאת מרציף אחר',f:null,p:[47.494181,19.048956],q:'Legenda City Cruises'},
+ {id:'wheel',w:[["מדריך: מחירים ושעות", "https://justbudapest.com/ferris-wheel-of-budapest/"]],ph:'+36706360629',n:'הגלגל הענק (Budapest Eye)',c:'s',a:'אזור המלון',ad:'Erzsébet tér',t:'גלגל ענק בגובה 65 מ׳ בכיכר Erzsébet, ממש ליד המלון. יפה במיוחד בערב',f:null,p:[47.49817,19.05201],q:'Budapest Eye Ferris Wheel'},
+ {id:'gerard',w:[["על הפסל", "https://aviewoncities.com/budapest/gellert-monument"], ["גבעת גלרט בוויקיפדיה", "https://en.wikipedia.org/wiki/Gell%C3%A9rt_Hill"]],n:'תצפית פסל גלרט הקדוש (St. Gerard Sagredo)',c:'s',a:'מערבה – בודה',ad:'Gellért-hegy, מעל גשר Erzsébet',t:'פסל ענק עם עמודים ותצפית על הדנובה והגשרים. כניסה חופשית, עולים ברגל במדרגות מצד גשר Erzsébet',f:null,p:[47.48952,19.04535],q:'Szent Gellért-szobor'},
+ {id:'libego',w:[["BKV: שעות ומחירים", "https://www.bkv.hu/en/zugliget_chairlift_en"], ["מידע ב־BKK", "https://bkk.hu/en/travel-information/special-and-heritage-transport-services/chairlift/"]],n:'רכבל הכיסאות (Zugligeti Libegő)',c:'s',a:'רחוק – הרי בודה',ad:'Zugligeti út 97',t:'רכבל כיסאות פתוח במעלה János-hegy. מהתחנה העליונה כ־5 דק׳ הליכה למגדל התצפית Erzsébet-kilátó, הנקודה הגבוהה בבודפשט. השעות משתנות לפי חודש (בינואר 10:00–15:30), סגור בימי שני של שבוע זוגי ותלוי במזג האוויר. כלול ב־Budapest Card',f:null,p:[47.5165,18.97433],q:'Zugligeti Libegő'},
  {id:'gell',w:[["ויקיפדיה", "https://en.wikipedia.org/wiki/Gell%C3%A9rt_Hill"]],n:'תצפית גבעת גלרט',c:'s',a:'מערבה – בודה',t:'GELLÉRT HILL VIEWPOINT',f:34,p:[47.4867,19.0469],q:'Gellért Hill Citadella viewpoint'},
  {id:'park',w:[["ויקיפדיה", "https://en.wikipedia.org/wiki/City_Park_(Budapest)"]],n:'הפארק העירוני, כיכר הגיבורים וטירת ויידהוניאד',c:'s',a:'מזרחה',t:'דרך שדרות אנדרשי. 45 דק\' הליכה / 19 נסיעה',f:45,p:[47.5149,19.0778],q:'Heroes\' Square'},
  {id:'zoo',w:[["אתר רשמי", "https://www.zoobudapest.com"]],ph:'+3612734900',n:'גן החיות',c:'s',a:'מזרחה',t:'',f:null,p:[47.5185,19.0779],q:'Budapest Zoo'},
@@ -300,7 +329,8 @@ const COL={s:'#2f6fd6',f:'#e0663a',o:'#8a55c9',v:'#c98a00'};
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
-const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const SYNCK={'bp-saved':1,'bp-hidden':1,'bp-done':1,'bp-loc':1,'bp-hotel':1};
+const sv=(k,v)=>{try{if(SYNCK[k])stamp(k,v);localStorage.setItem(k,JSON.stringify(v));if(SYNCK[k])cLater()}catch(e){}};
 let hotel=ld('bp-hotel',null)||HOTEL0||CITY0, over=ld('bp-loc',{}), done=ld('bp-done',{}), hidden=ld('bp-hidden',{}), lastDel=null, filt='all', sel=null, map=null, marks={}, hmark=null, pmark=null, popup=null;
 const pos=x=>over[x.id]||x.p;
 
@@ -879,6 +909,71 @@ class LocCtl{onAdd(){const d=document.createElement('div');d.className='maplibre
   d.innerHTML='<button type="button" id="bme" title="המיקום שלי" aria-label="המיקום שלי" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>';
   d.firstChild.addEventListener('click',locBtn);return d}onRemove(){}}
 
+/* ---------- cloud save: every change is also kept in the site's GitHub repository (branch "data", file data/mine.json) ---------- */
+const CAPI='https://api.github.com/repos/iakov786/budapest-map/contents/data/mine.json',CBR='data',SYNC=Object.keys(SYNCK);
+var cloudOK=!inFrame&&!!window.fetch;
+var cTok=ld('bp-token',''),cBusy=0,cAgain=0,cT=0,cEtag='',cRemote=null,cErr='',cPull=0;
+function toMap(k,v){return k==='bp-saved'?Object.fromEntries((v||[]).filter(o=>o&&o.id).map(o=>[o.id,o])):k==='bp-hotel'?(v?{h:v}:{}):(v||{})}
+function fromMap(k,m,t){if(k==='bp-saved')return Object.keys(m).sort((a,b)=>(t[b]||0)-(t[a]||0)).map(i=>m[i]);if(k==='bp-hotel')return m.h||null;return m}
+function canon(o){return JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((r,x)=>(r[x]=v[x],r),{}):v)}
+function stamp(k,v){const M=ld('bp-meta',{}),o=toMap(k,ld(k,null)),n=toMap(k,v),t=Date.now(),mk=M[k]||(M[k]={});
+  for(const i of new Set([...Object.keys(o),...Object.keys(n)]))if(canon(o[i])!==canon(n[i]))mk[i]=t;localStorage.setItem('bp-meta',JSON.stringify(M))}
+function localDoc(){const d={};for(const k of SYNC)d[k]=toMap(k,ld(k,null));return{v:1,data:d,meta:ld('bp-meta',{})}}
+function mergeDoc(A,B){const o={v:1,data:{},meta:{}};
+  for(const k of SYNC){const da=A.data[k]||{},db=(B.data||{})[k]||{},ma=A.meta[k]||{},mb=(B.meta||{})[k]||{},D={},M={};
+    for(const i of new Set([...Object.keys(da),...Object.keys(db),...Object.keys(ma),...Object.keys(mb)])){const ta=ma[i]||0,tb=mb[i]||0,v=tb>ta?db[i]:da[i];if(v!==undefined)D[i]=v;if(ta||tb)M[i]=Math.max(ta,tb)}
+    o.data[k]=D;o.meta[k]=M}
+  return o}
+function applyDoc(m){
+  if(canon(m)===canon(localDoc()))return;
+  for(const k of SYNC)localStorage.setItem(k,JSON.stringify(fromMap(k,m.data[k],m.meta[k]||{})));localStorage.setItem('bp-meta',JSON.stringify(m.meta));
+  hidden=ld('bp-hidden',{});done=ld('bp-done',{});over=ld('bp-loc',{});hotel=ld('bp-hotel',null)||HOTEL0||CITY0;hdr();setHotel();render();
+}
+function b64e(s){const u=new TextEncoder().encode(s);let r='';for(let i=0;i<u.length;i+=0x8000)r+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(r)}
+function b64d(s){const b=atob(s.replace(/\s/g,'')),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new TextDecoder().decode(u)}
+async function cGet(){
+  const h={Accept:'application/vnd.github+json'};if(cTok)h.Authorization='Bearer '+cTok;if(cEtag&&cRemote)h['If-None-Match']=cEtag;
+  const r=await fetch(CAPI+'?ref='+CBR,{headers:h,cache:'no-store'});
+  if(r.status===304&&cRemote)return cRemote;
+  if(r.status===404){cEtag='';return cRemote={doc:null,sha:null}}
+  if(r.status===401)throw Object.assign(new Error('bad'),{bad:1});
+  if(!r.ok)throw new Error('http '+r.status);
+  const j=await r.json();cEtag=r.headers.get('ETag')||'';return cRemote={doc:JSON.parse(b64d(j.content)),sha:j.sha};
+}
+async function cSync(){
+  if(!cloudOK)return;if(cBusy){cAgain=1;return}cBusy=1;cShow();
+  try{for(let i=0;i<4;i++){
+    const R=await cGet(),m=R.doc?mergeDoc(localDoc(),R.doc):localDoc();applyDoc(m);cPull=Date.now();
+    if(!cTok||(R.doc&&canon(m)===canon(R.doc))){cErr='';break}
+    const r=await fetch(CAPI,{method:'PUT',headers:{Authorization:'Bearer '+cTok,Accept:'application/vnd.github+json','Content-Type':'application/json'},
+      body:JSON.stringify({message:'עדכון מהאתר',content:b64e(JSON.stringify(m)),branch:CBR,...(R.sha?{sha:R.sha}:{})})});
+    if(r.ok){const j=await r.json();cRemote={doc:m,sha:j.content.sha};cEtag='';cErr='';sv('bp-cloud-at',Date.now());break}
+    if(r.status===409||r.status===422){cRemote=null;cEtag='';continue}
+    if(r.status===401||r.status===403||r.status===404){cErr='bad';break}
+    throw new Error('http '+r.status)}
+  }catch(e){cErr=e.bad?'bad':'net'}finally{cBusy=0;cShow();if(cAgain){cAgain=0;cLater(1500)}}
+}
+function cLater(ms=2500){if(!cloudOK||!cTok)return;clearTimeout(cT);cT=setTimeout(cSync,ms);cShow('wait')}
+function cShow(w){const b=$('cloud');if(!b)return;b.hidden=!cloudOK;
+  const at=ld('bp-cloud-at',0),tm=at?new Date(at).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}):'';
+  b.className=cErr?'cwarn':'';
+  b.textContent=!cTok?(cErr==='net'?'☁ אין חיבור לענן כרגע':'☁ חיבור לשמירה בענן'):cErr==='bad'?'⚠ מפתח השמירה לא עובד':cErr==='net'?'⚠ עוד לא נשמר בענן, ינסה שוב':(cBusy||w==='wait')?'☁ שומר בענן…':'☁ הכול שמור בענן'+(tm?' · '+tm:'');
+  const s=$('cstat');if(s)s.textContent=cTok?(cErr==='bad'?'המפתח לא עובד: אולי פג תוקפו או שאין לו הרשאת כתיבה. צרו חדש והדביקו.':cErr==='net'?'אין כרגע חיבור. כל מה שעשיתם שמור בטלפון ויעלה לענן כשיחזור האינטרנט.':'מחובר. כל שינוי נשמר בענן תוך כמה שניות'+(tm?' (אחרון: '+tm+')':'')+'.'):'לא מחובר: מה שאתם עושים נשמר רק בטלפון הזה, ואתם רואים את הרשימה מהענן.';
+  const n=$('cnew');if(n)n.hidden=!!cTok&&cErr!=='bad';const d=$('cdis');if(d)d.hidden=!cTok}
+if(cloudOK){
+  $('cloud').addEventListener('click',()=>{$('ctok').value='';$('cerr').textContent='';cShow();const d=$('cdlg');d.showModal?d.showModal():d.setAttribute('open','')});
+  $('csave').addEventListener('click',async()=>{const v=$('ctok').value.trim();
+    if(!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(v)){$('cerr').textContent='זה לא נראה כמו מפתח של GitHub. הוא מתחיל ב־github_pat_';return}
+    $('cerr').textContent='בודק…';cTok=v;sv('bp-token',v);cErr='';cRemote=null;cEtag='';await cSync();
+    $('cerr').textContent=cErr==='bad'?'GitHub לא קיבל את המפתח. בדקו שבחרתם budapest-map ו־Contents: Read and write.':cErr==='net'?'אין חיבור לאינטרנט כרגע. המפתח נשמר וננסה שוב.':'מחובר ✓';if(!cErr)setTimeout(()=>$('cdlg').close(),900)});
+  $('cdis').addEventListener('click',()=>{cTok='';try{localStorage.removeItem('bp-token')}catch(e){}cErr='';cShow();$('cerr').textContent='נותק. מה ששמרתם נשאר גם בטלפון וגם בענן.'});
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-cPull>15000)cSync()});
+  addEventListener('online',()=>cSync());
+  setInterval(()=>{if(document.visibilityState==='visible')cSync()},90000);
+  cShow();cSync();
+}
+try{navigator.storage?.persist?.().catch(()=>{})}catch(e){}
+
 function delPlace(id){
   const x=ALL().find(z=>z.id===id);if(!x)return;
   if(x.saved){const L=saved(),o=L.find(z=>z.id===id);sv('bp-saved',L.filter(z=>z.id!==id));lastDel={t:'s',o}}
@@ -909,7 +1004,7 @@ $('dform').addEventListener('submit',e=>{
   if(dkey==='hotel'){hotel=p;sv('bp-hotel',p);hdr();setHotel()}else{over[dkey]=p;sv('bp-loc',over)}
   nav();render();
 });
-$('dreset').addEventListener('click',()=>{if(dkey==='hotel'){hotel=HOTEL0||CITY0;try{localStorage.removeItem('bp-hotel')}catch(e){};hdr();setHotel()}else{delete over[dkey];sv('bp-loc',over)}$('dlg').close();nav();render()});
+$('dreset').addEventListener('click',()=>{if(dkey==='hotel'){hotel=HOTEL0||CITY0;sv('bp-hotel',null);hdr();setHotel()}else{delete over[dkey];sv('bp-loc',over)}$('dlg').close();nav();render()});
 $('dgeo').addEventListener('click',async()=>{$('derr').textContent='מחפש מיקום…';const f=await getFix(15000);
   if(!f){$('derr').textContent='לא התקבל מיקום. בדקו שהמיקום מופעל ושיש לאתר הרשאה.';return}
   if(!inBud(f.p)){$('derr').textContent='המיקום שלכם כרגע מחוץ לבודפשט.';return}
