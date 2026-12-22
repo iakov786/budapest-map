@@ -387,6 +387,8 @@ const P=[
  {id:'pasta',w:[["הזמנת מקום", "https://reservours.com/pastamorebudapest/tablereservation"]],ph:'+36204254463',k:'pasta',n:'Pastamore',c:'f',a:'אוכל',ad:'Dob u. 18',t:'פסטה בתוך פרמזן. לא להזמין סלט בוראטה',p:[47.497973,19.060506],q:'Pastamore Budapest Dob utca 18'},
  {id:'spag',w:[["אתר", "http://www.2spaghi.hu/"]],ph:'+36706366753',k:'pasta',n:'2 Spaghi',c:'f',a:'אוכל',ad:'Gozsdu udvar',t:'איטלקי – פסטה טרייה',p:[47.497994,19.060218],q:'2 Spaghi Fresh Pasta Bar Gozsdu'},
  {id:'karma',w:[["אתר", "http://www.karmathaimasszazs.hu/"]],ph:'+36707777746',k:'spa',n:'Karma Thai Massage',c:'o',a:'אחר',ad:'Király u. 38',t:'עיסוי תאילנדי. סניף נוסף: Síp u. 27',p:[47.500579,19.060567],q:'Karma Thai Massage Király utca 38'},
+ {id:'meta',w:[["אתר", "https://www.metagames.hu"],["פייסבוק", "https://www.facebook.com/560760010604080"]],ph:'+3617944116',n:'Metagame (קלפי פוקימון)',c:'o',a:'קניות · קלפים',ad:'Kádár u. 10',t:'חנות קלפים ומשחקי קופסה. מהמלון 14 דק\' במטרו M3 (Deák → Nyugati) או 26 דק\' ברגל. לבדוק שעות פתיחה',p:[47.51175,19.05443],q:'Metagame Kádár utca 10'},
+ {id:'geek',w:[["אתר", "https://geekstore.hu"],["פייסבוק", "https://www.facebook.com/115935602075731"]],ph:'+36302632625',n:'Geekstore',c:'o',a:'קניות · גיק',ad:'Teréz krt. 9',t:'חנות גיקים ליד Oktogon, 17 דק\' הליכה מ־Metagame. לא בדקנו אם יש קלפי פוקימון. חזרה למלון: M1 מ־Oktogon, 12 דק\'',p:[47.5045,19.06466],q:'Geekstore Teréz körút 9'},
  {id:'photo',n:'התצפית מהתמונות בקבוצה',c:'o',a:'אחר',t:'לקבוע מיקום מהתמונה בקבוצה',p:null,q:''}
 ];
 const IC={
@@ -440,7 +442,7 @@ $('chips').addEventListener('click',chipClick);$('dchips').addEventListener('cli
 const PAL=['#e53935','#fb8c00','#fdd835','#43a047','#00acc1','#1e88e5','#3949ab','#8e24aa','#d81b60','#6d4c41','#212121','#9e9e9e'];
 const ink=h=>{const n=parseInt(String(h).slice(1),16);return((n>>16)*299+(n>>8&255)*587+(n&255)*114)/1000>150?'#111':'#fff'};
 const DAYS=['יום ראשון','יום שני','יום שלישי','יום רביעי','יום חמישי','יום שישי','יום שבת'];
-const DEFI={vaci:'🛍️',basil:'⛪',jew:'🕍',golf:'⛳',opera:'🎭',shoes:'👞',parl:'🏛️',moon:'🌙',market:'🧺',chain:'🌉',siklo:'🚞',castle:'🏰',bast:'🏯',cruise:'🛳️',wheel:'🎡',gerard:'🌄',libego:'🚡',gell:'⛰️',park:'🌳',zoo:'🦁',ice:'⛸️',photo:'📸'};
+const DEFI={vaci:'🛍️',basil:'⛪',jew:'🕍',golf:'⛳',opera:'🎭',shoes:'👞',parl:'🏛️',moon:'🌙',market:'🧺',chain:'🌉',siklo:'🚞',castle:'🏰',bast:'🏯',cruise:'🛳️',wheel:'🎡',gerard:'🌄',libego:'🚡',gell:'⛰️',park:'🌳',zoo:'🦁',ice:'⛸️',photo:'📸',meta:'🃏',geek:'🎮'};
 const ICG=[
  ['של האתר',['ic:pizza','ic:burger','ic:sushi','ic:chick','ic:pasta','ic:steak','ic:food','ic:drink','ic:shop','ic:sight','ic:spa','ic:stay','ic:pin','ic:street']],
  ['אוכל',[...'🍕🍔🌭🍟🥙🌮🌯🥗🍝🍜🍲🥘🍛🍣🍱🥟🍤🍗🍖🥩🥓🍳🥞🧇🥐🥖🥨🧀🥪🫓🍰🎂🧁🍩🍪🍫🍦🍨🍧🥧🍎🍓🍉🍇']],
