@@ -104,10 +104,25 @@ main{padding:16px}
 .navon #rp,.navon .mapbar,.navon #load,.navon .maplibregl-ctrl-top-left{display:none}
 .navon .maplibregl-ctrl-bottom-left,.navon .maplibregl-ctrl-bottom-right{bottom:var(--nvb,150px)}
 .navlock,.navlock body{overflow:hidden}
-.me{width:20px;height:20px;border-radius:50%;background:#7b2ff7;border:3px solid #fff;box-shadow:0 0 0 3px #7b2ff744,0 1px 4px #0006}
-.me.real{background:#1a73e8;box-shadow:0 0 0 10px #1a73e833,0 1px 4px #0006}
+.me{width:22px;height:22px}
+.me>b{position:absolute;inset:0;border-radius:50%;background:#7b2ff7;border:3px solid #fff;box-shadow:0 0 0 3px #7b2ff744,0 1px 4px #0006;z-index:1}
+.me.real>b{background:#1a73e8;box-shadow:0 1px 4px #0006}
+.me.real>b::after{content:'';position:absolute;inset:-3px;border-radius:50%;box-shadow:0 0 0 0 #1a73e866;animation:mepulse 2.2s ease-out infinite}
+.me.stale>b{background:#8aa9d6}.me.stale>b::after{animation:none}
+.me>i{position:absolute;left:50%;bottom:50%;width:70px;height:58px;margin-left:-35px;clip-path:polygon(50% 100%,4% 0,96% 0);background:linear-gradient(0deg,#1a73e8bb,#1a73e800 92%);display:none;pointer-events:none}
+.me.real.hdg>i{display:block}
+@keyframes mepulse{0%{box-shadow:0 0 0 0 #1a73e866}70%{box-shadow:0 0 0 16px #1a73e800}100%{box-shadow:0 0 0 0 #1a73e800}}
+@media (prefers-reduced-motion:reduce){.me.real>b::after{animation:none}}
+#gchip{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:4;background:#fff;color:#1d2a25;border:0;border-radius:99px;padding:6px 12px;font:500 13px Rubik,sans-serif;box-shadow:0 2px 10px #0003;display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;direction:rtl}
+#gchip[hidden]{display:none}#gchip i{width:9px;height:9px;border-radius:50%;background:#9e9e9e}
+#gchip.g i{background:#1e9e5a}#gchip.y i{background:#f2a900}#gchip.r i{background:#e53935}#gchip.w i{background:#9e9e9e;animation:mepulse 1.4s infinite}
+#iab{position:absolute;top:10px;left:10px;right:10px;z-index:4;background:#fff6dc;color:#3a3014;border-radius:12px;padding:10px 12px;font-size:14px;box-shadow:0 2px 10px #0003;display:flex;gap:8px;align-items:center;justify-content:space-between}
+#iab[hidden]{display:none}#iab button{border:0;background:#0a7a55;color:#fff;border-radius:8px;padding:8px 10px;font:inherit;cursor:pointer;flex:none}
+#ghdlg ol,#ghdlg ul{padding-inline-start:20px;margin:6px 0 10px}#ghdlg li{margin:3px 0}#ghbox{display:flex;flex-direction:column}
+#bme .i-cmp{display:none}#bme[data-mode="3"] .i-loc{display:none}#bme[data-mode="3"] .i-cmp{display:block}
+#bme[data-mode="1"]{color:#5b8fd9}#bme[data-mode="2"] .i-loc .ring{fill:#1a73e830}
 .navgo{width:100%;margin:10px 0 2px;background:#7b2ff7;font-size:17px;min-height:50px}
-#bme{display:grid;place-items:center;color:#333}#bme[aria-pressed=true]{color:#1a73e8}
+#bme{display:grid;place-items:center;color:#333}#bme[aria-pressed=true]{color:#1a73e8}#bme svg{display:block}
 .nogeo .geo-only{display:none}
 .hotel button.need{background:#ffd166;color:#000;border-radius:8px;padding:6px 12px;text-decoration:none;font-weight:500}
 #cloud{background:#ffffff1f!important;border-radius:8px!important;padding:6px 10px!important;text-decoration:none!important;color:#fff!important}#cloud.cwarn{background:#ffd166!important;color:#000!important}#cloud[hidden]{display:none}
@@ -375,6 +390,29 @@ dialog .crow1 input{margin:4px 0;padding:9px}
       <button class="btn lt" id="treset" type="button" style="border:1px solid var(--line)">חזרה ל־14.1.2027, 07:20</button>
       <button class="btn lt" type="submit" value="cancel" style="border:1px solid var(--line)">ביטול</button>
     </div>
+  </form>
+</dialog>
+<dialog id="ghdlg">
+  <form method="dialog">
+    <h2>איך מקבלים GPS מדויק</h2>
+    <p id="ghwhy" class="note"></p>
+    <div id="ghbox">
+      <div id="ghios"><b>אייפון</b><ol>
+        <li>הגדרות ← פרטיות ואבטחה ← שירותי מיקום: מופעל.</li>
+        <li>באותו מסך ← "אתרי Safari": לבחור "בזמן השימוש ביישום" ולהדליק "מיקום מדויק".</li>
+        <li>ב־Safari: לוחצים aA ליד הכתובת ← הגדרות אתר ← מיקום ← "אפשר".</li>
+        <li>בשביל חץ הכיוון: לאשר "תנועה וכיוון" כשהאתר שואל.</li></ol></div>
+      <div id="ghand"><b>אנדרואיד</b><ol>
+        <li>הגדרות ← מיקום: מופעל, וגם "דיוק מיקום של Google" מופעל.</li>
+        <li>ב־Chrome: ⋮ ← הגדרות ← הגדרות אתר ← מיקום ← לאפשר לאתר הזה, עם "מיקום מדויק".</li></ol></div>
+    </div>
+    <b>טיפים</b><ul>
+      <li>להשאיר Wi‑Fi דלוק, גם בלי להתחבר לרשת. בעיר זה משפר את הדיוק מאוד.</li>
+      <li>לכבות מצב חיסכון בסוללה.</li>
+      <li>לפתוח את האתר בספארי או בכרום, לא מתוך אינסטגרם או פייסבוק.</li>
+      <li>אחרי שינוי הגדרות: לרענן את הדף.</li>
+      <li>במטרו ובמנהרות אין GPS. הנקודה חוזרת לבד כשיוצאים.</li></ul>
+    <div class="row"><button class="btn" type="submit" value="cancel">הבנתי</button></div>
   </form>
 </dialog>
 <dialog id="dlg">
@@ -1024,9 +1062,14 @@ function navCam(pr){
   else{c=s.pts[0];b=s.pts.length>1?brg(c,ahead(s.pts,0,1,30)):map.getBearing()}
   map.easeTo({center:c,bearing:b,zoom:17.6,pitch:is3d?60:45,padding:pad,duration:900});
 }
-function setMe(p,real){
-  if(!meMark){const e=document.createElement('div');e.className='me';meMark=new maplibregl.Marker({element:e}).setLngLat(ll(p)).addTo(map)}
-  meMark.setLngLat(ll(p));const e=meMark.getElement();e.classList.toggle('real',!!real);e.title=real?'המיקום שלכם (GPS)':'איפה שאתם אמורים להיות עכשיו';
+let meAnim=0;
+function setMe(p,real,stale){
+  if(!meMark){const e=document.createElement('div');e.className='me';e.innerHTML='<i></i><b></b>';meMark=new maplibregl.Marker({element:e,rotationAlignment:'map',pitchAlignment:'map'}).setLngLat(ll(p)).addTo(map);if(hdg!=null)meMark.setRotation(hdg)}
+  const e=meMark.getElement();e.classList.toggle('real',!!real);e.classList.toggle('stale',!!stale);e.classList.toggle('hdg',hdg!=null);e.title=real?'המיקום שלכם (GPS)':'איפה שאתם אמורים להיות עכשיו';
+  const f=meMark.getLngLat(),to=ll(p),d=hav([f.lat,f.lng],p);cancelAnimationFrame(meAnim);
+  if(d<.5||d>300||matchMedia('(prefers-reduced-motion: reduce)').matches){meMark.setLngLat(to);return}
+  const t0=performance.now(),D=Math.min(900,250+d*25),st=n=>{const k=Math.min(1,(n-t0)/D),q=k*(2-k);meMark.setLngLat([f.lng+(to[0]-f.lng)*q,f.lat+(to[1]-f.lat)*q]);if(k<1)meAnim=requestAnimationFrame(st)};
+  meAnim=requestAnimationFrame(st);
 }
 function navProject(p){
   const kx=111320*Math.cos(p[0]*Math.PI/180),ky=110540;let best=null;
@@ -1063,7 +1106,7 @@ function geoNote(h){const m=$('nvmsg');m.hidden=!h;m.innerHTML=h?'<span>'+h+'</s
 function geoOff(){
   const g=`<a href="${esc(gdir(rdest.q?rdest.q+', Budapest':rdest.p.join(','),rmode==='walk'?'walking':'transit',(mePt||originPt()).join(',')))}" target="_blank" rel="noopener">GPS חי בגוגל מפות ↗</a>`;
   geoNote(inFrame?`בתוך Claude אין גישה ל־GPS, אז הדף לא יודע איפה אתם. מתקדמים עם "הבא", או לוחצים "אני כאן" ומסמנים במפה. ${GPSURL?`<a href="${esc(GPSURL)}" target="_blank" rel="noopener">לגרסה עם GPS ↗</a> · `:''}${g}`
-    :`אין הרשאת מיקום, אז הדף לא יודע איפה אתם. אפשרו מיקום לאתר בהגדרות הטלפון, או התקדמו עם "הבא" ו"אני כאן". ${g}`);
+    :`אין הרשאת מיקום, אז הדף לא יודע איפה אתם. <a href="#" data-ghelp="denied">איך מאפשרים?</a> או התקדמו עם "הבא" ו"אני כאן". ${g}`);
 }
 function startGeo(){
   if(!geoOK){geoState='off';return geoOff()}
@@ -1077,13 +1120,12 @@ function navStart(){
     map.addLayer({id:'nav-cur',type:'line',source:'navcur',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#4a10b8','line-width':9}})}
   if(map.getLayer('route-walk'))map.setPaintProperty('route-walk','line-opacity',.55);
   document.querySelector('.mapbox').classList.add('navon');document.documentElement.classList.add('navlock');$('nav').hidden=false;$('sug').hidden=true;
-  map.resize();const q=NAV[0].pts[0];setMe([q[1],q[0]],false);navShow();navCam();startGeo();
-  try{navigator.wakeLock?.request('screen').then(l=>{wakeL=l}).catch(()=>{})}catch(e){}
+  map.resize();const q=NAV[0].pts[0];setMe([q[1],q[0]],false);navShow();navCam();cmpStart();startGeo();wakeSync();
 }
 function navEnd(){
   if(!NAV)return;NAV=null;navPickMe=false;
-  geoStop();try{wakeL?.release()}catch(e){}wakeL=null;
-  if(gW!=null&&gFix&&inBud(gFix.p))setMe(gFix.p,true);else{meMark?.remove();meMark=null}
+  geoStop();wakeSync();
+  if(gW!=null&&gFix&&inBud(gFix.p))setMe(gFix.p,true);else{meMark?.remove();meMark=null;drawAcc(null)}
   map.getSource('navcur')?.setData({type:'FeatureCollection',features:[]});if(map.getLayer('route-walk'))map.setPaintProperty('route-walk','line-opacity',1);
   document.querySelector('.mapbox').classList.remove('navon');document.documentElement.classList.remove('navlock');$('nav').hidden=true;
   map.resize();map.setPadding({top:0,bottom:0,left:0,right:0});map.jumpTo({bearing:0,pitch:is3d?58:0});drawRoute();
@@ -1102,43 +1144,112 @@ addEventListener('keydown',e=>{if(!NAV||e.target.closest('input,textarea'))retur
 const inFrame=(()=>{try{return self!==top}catch(e){return true}})();
 const geoOK=!!navigator.geolocation&&window.isSecureContext&&!inFrame;
 document.documentElement.classList.toggle('nogeo',!geoOK);
-let gW=null,gFix=null,gLive=false,gFly=false,gOutWarn=false;const gWait=[];
+let gW=null,gFix=null,gLive=false,gFly=false,gOutWarn=false,gMode=0,gLastT=0,gDog=0,gBadN=0,gRej=0,kf=null,hdg=null,hdgSrc='',hdgGpsT=0,hdgRAF=0,camT=0,cmpOn=false,gPreciseWarn=false;const gWait=[];
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const IAB=/Instagram|FBAN|FBAV|FB_IAB|Line\/|MicroMessenger|TikTok|musical_ly|Snapchat/i.test(navigator.userAgent);
 const inBud=p=>hav(p,[47.4979,19.0402])<30000;
-function geoWatch(){
-  if(!geoOK||gW!=null)return;if(geoState!=='on')geoState='wait';
-  gW=navigator.geolocation.watchPosition(ps=>{
-    const p=[ps.coords.latitude,ps.coords.longitude],acc=ps.coords.accuracy;gFix={p,acc,t:Date.now()};
-    if(geoState!=='on'){geoState='on';if(NAV)geoNote('')}
-    gWait.splice(0).forEach(f=>f(gFix));
-    if(NAV)return navPos(p,'gps',acc);
-    if(!inBud(p)){if(!gOutWarn){gOutWarn=true;toast('ה־GPS מראה שאתם לא בבודפשט כרגע. בבודפשט הנקודה הכחולה תופיע לבד.')}return}
-    setMe(p,true);
-    if(gFly){gFly=false;map.flyTo({center:ll(p),zoom:Math.max(map.getZoom(),16.5)})}
-  },er=>{
-    if(er.code===1){geoState='off';gLive=false;geoStop(true);gWait.splice(0).forEach(f=>f(null));
-      if(NAV)geoOff();else toast('אין הרשאת מיקום. אפשרו גישה למיקום לאתר הזה בהגדרות הטלפון או הדפדפן.')}
-    else if(geoState!=='on'&&NAV)geoNote('מחפש אות GPS…');
-  },{enableHighAccuracy:true,maximumAge:5000,timeout:20000});
+/* smoothing: a small Kalman filter in metres; drops jumps that are much worse than what we already know */
+function kfeed(c,t){
+  const acc=Math.max(3,c.accuracy||50),lat=c.latitude,lng=c.longitude,spd=c.speed>0?c.speed:0;
+  if(!kf||t-kf.t>45000){kf={lat,lng,v:acc*acc,t,acc};gRej=0;return kf}
+  const dt=Math.max(.2,(t-kf.t)/1000),kx=111320*Math.cos(lat*Math.PI/180),ky=110540,d=Math.hypot((lng-kf.lng)*kx,(lat-kf.lat)*ky),sd=Math.sqrt(kf.v)+Math.sqrt(2.5*dt);
+  if(gRej<3&&((acc>2.5*sd+40&&acc>60)||(d>Math.max(60,acc+sd)&&d/dt>45))){gRej++;return null}
+  gRej=0;kf.v+=Math.max(2.5,spd*spd)*dt;const K=kf.v/(kf.v+acc*acc);
+  kf.lat+=K*(lat-kf.lat);kf.lng+=K*(lng-kf.lng);kf.v*=1-K;kf.t=t;kf.acc=Math.max(3,Math.sqrt(kf.v));return kf}
+/* heading: compass when standing / walking, GPS course when moving fast */
+function setHdg(h,src){
+  if(h==null||isNaN(h))return;if(src==='cmp'&&Date.now()-hdgGpsT<3000)return;
+  hdg=hdg==null?h:(hdg+(((h-hdg)%360+540)%360-180)*(src==='gps'?.5:.2)+360)%360;hdgSrc=src;if(src==='gps')hdgGpsT=Date.now();
+  if(!hdgRAF)hdgRAF=requestAnimationFrame(()=>{hdgRAF=0;if(meMark){meMark.setRotation(hdg);meMark.getElement().classList.add('hdg')}
+    if(gMode===3&&!NAV&&map&&Date.now()-camT>140&&Math.abs(((map.getBearing()-hdg)%360+540)%360-180)>2){camT=Date.now();map.easeTo({bearing:hdg,...(meMark&&gFix?{center:meMark.getLngLat()}:{}),duration:180,easing:t=>t})}})}
+function cmpStart(){
+  if(cmpOn)return;const go=()=>{if(cmpOn)return;cmpOn=true;
+    const h=e=>{let v=null;if(e.webkitCompassHeading!=null&&!isNaN(e.webkitCompassHeading)&&e.webkitCompassHeading>=0)v=e.webkitCompassHeading;else if(e.absolute&&e.alpha!=null)v=360-e.alpha;
+      if(v==null)return;const so=(screen.orientation&&screen.orientation.angle)||+window.orientation||0;setHdg((v+so+360)%360,'cmp')};
+    if('ondeviceorientationabsolute' in window)addEventListener('deviceorientationabsolute',h);else addEventListener('deviceorientation',h)};
+  const rp=window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function';
+  if(IOS&&rp){try{DeviceOrientationEvent.requestPermission().then(r=>{if(r==='granted')go()}).catch(()=>{})}catch(e){}}else{try{go();if(rp)DeviceOrientationEvent.requestPermission().catch(()=>{})}catch(e){}}}
+/* accuracy circle */
+function drawAcc(p,acc){
+  if(!map)return;try{
+    if(!map.getSource('meacc')){if(!map.isStyleLoaded())return;map.addSource('meacc',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+      map.addLayer({id:'meacc-f',type:'fill',source:'meacc',paint:{'fill-color':'#1a73e8','fill-opacity':.12}});map.addLayer({id:'meacc-l',type:'line',source:'meacc',paint:{'line-color':'#1a73e8','line-opacity':.4,'line-width':1.2}})}
+    const F=[];if(p&&acc>=6){const r=Math.min(acc,3000),pts=[],kx=111320*Math.cos(p[0]*Math.PI/180);for(let a=0;a<=48;a++){const t=a/48*2*Math.PI;pts.push([p[1]+r*Math.sin(t)/kx,p[0]+r*Math.cos(t)/110540])}
+      F.push({type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[pts]}})}
+    map.getSource('meacc').setData({type:'FeatureCollection',features:F})}catch(e){}}
+/* status chip: how good the fix is right now */
+function chip(){const c=$('gchip');if(!c)return;const on=gLive&&gW!=null&&!NAV;c.hidden=!on;if(!on)return;
+  if(!gFix||Date.now()-gFix.t>30000){c.className='w';c.innerHTML='<i></i>'+(gFix?'האות אבד, מחפש GPS…':'מחפש GPS…');return}
+  const a=Math.round(gFix.acc),k=a<=20?'g':a<=60?'y':'r';c.className=k;c.innerHTML=`<i></i>${k==='r'?'קליטה חלשה · ':''}דיוק ~${a} מ'${hdg!=null?' · 🧭':''}`}
+function geoHelp(why){
+  $('ghwhy').textContent={denied:'לאתר אין הרשאת מיקום. ככה מאפשרים:',precise:'המיקום שמגיע מהטלפון לא מדויק, בטווח של קילומטרים. כנראה "מיקום מדויק" כבוי.',weak:'הקליטה חלשה כרגע. זה קורה בין בניינים גבוהים ובתוך מבנים.',iab:'האתר נפתח בתוך אפליקציה (אינסטגרם/פייסבוק), ושם ה־GPS חלש או חסום. פתחו אותו בספארי או בכרום.'}[why]||'';
+  const b=$('ghbox');if(!IOS)b.prepend($('ghand'));else b.prepend($('ghios'));dlgOpen('ghdlg')}
+document.addEventListener('click',e=>{const h=e.target.closest('[data-ghelp]');if(h){e.preventDefault();geoHelp(h.dataset.ghelp)}});
+async function wakeSync(){
+  const want=!!(NAV||(gLive&&gW!=null))&&document.visibilityState==='visible';
+  if(want&&!wakeL&&navigator.wakeLock){try{const l=await navigator.wakeLock.request('screen');wakeL=l;l.addEventListener('release',()=>{if(wakeL===l)wakeL=null})}catch(e){}}
+  else if(!want&&wakeL){const l=wakeL;wakeL=null;try{await l.release()}catch(e){}}}
+function setMode(m){gMode=m;const b=$('bme');if(!b)return;b.dataset.mode=m;b.setAttribute('aria-pressed',m>0);const t=['המיקום שלי','המיקום שלי: לחצו כדי לעקוב','עוקב אחריכם: לחצו למצב מצפן','מצב מצפן: לחצו כדי לכבות'][m];b.title=t;b.setAttribute('aria-label',t)}
+function onFix(ps){
+  const c=ps.coords,t=Date.now();gLastT=t;
+  if(c.accuracy>800){if(++gBadN>=3&&!gPreciseWarn){gPreciseWarn=true;toast('המיקום לא מדויק (טווח של קילומטרים). <button type="button" data-ghelp="precise">איך מתקנים</button>')}}else gBadN=0;
+  const f=kfeed(c,t);if(!f)return;
+  const p=[f.lat,f.lng],acc=f.acc;gFix={p,acc,t,raw:c.accuracy};
+  try{localStorage.setItem('bp-lastfix',JSON.stringify({p,acc,t}))}catch(e){}
+  if(c.heading!=null&&!isNaN(c.heading)&&c.speed>1.5)setHdg(c.heading,'gps');
+  if(geoState!=='on'){geoState='on';if(NAV)geoNote('')}
+  gWait.splice(0).forEach(fn=>fn(gFix));chip();
+  if(NAV){drawAcc(p,acc);return navPos(p,'gps',acc)}
+  if(!inBud(p)){if(!gOutWarn){gOutWarn=true;toast('ה־GPS מראה שאתם לא בבודפשט כרגע. בבודפשט הנקודה הכחולה תופיע לבד.')}return}
+  setMe(p,true);drawAcc(p,acc);
+  if(gFly){gFly=false;map.flyTo({center:ll(p),zoom:Math.max(map.getZoom(),16.5),...(gMode===3&&hdg!=null?{bearing:hdg}:{})})}
+  else if(gMode>=2)map.easeTo({center:ll(p),duration:800,...(gMode===3&&hdg!=null?{bearing:hdg}:{})});
 }
+function geoWatch(){
+  if(!geoOK||gW!=null)return;if(geoState!=='on')geoState='wait';gLastT=Date.now();
+  gW=navigator.geolocation.watchPosition(onFix,er=>{
+    if(er.code===1){geoState='off';gLive=false;geoStop(true);setMode(0);gWait.splice(0).forEach(f=>f(null));
+      if(NAV)geoOff();else geoHelp('denied')}
+    else if(geoState!=='on'&&NAV)geoNote('מחפש אות GPS…');
+  },{enableHighAccuracy:true,maximumAge:0,timeout:15000});
+  chip();
+}
+function geoRestart(){if(gW==null)return;navigator.geolocation.clearWatch(gW);gW=null;geoWatch()}
 function geoStop(force){
   if(gW==null||(!force&&(gLive||NAV)))return;
-  navigator.geolocation.clearWatch(gW);gW=null;if(geoState!=='off')geoState='';
-  if(!NAV){meMark?.remove();meMark=null}$('bme')?.setAttribute('aria-pressed','false');
+  navigator.geolocation.clearWatch(gW);gW=null;kf=null;if(geoState!=='off')geoState='';
+  if(!NAV){meMark?.remove();meMark=null;drawAcc(null)}if(!gLive)setMode(0);chip();wakeSync();
+}
+/* fast start: show the last known spot at once, ask for a quick rough fix, then the precise watch takes over */
+function fastStart(){
+  const lf=ld('bp-lastfix',null),fresh=gFix&&Date.now()-gFix.t<30000&&inBud(gFix.p);
+  if(fresh){setMe(gFix.p,true);drawAcc(gFix.p,gFix.acc);map.flyTo({center:ll(gFix.p),zoom:Math.max(map.getZoom(),16.5)});return}
+  gFly=true;
+  if(lf&&Date.now()-lf.t<20*60000&&inBud(lf.p)){setMe(lf.p,true,true);drawAcc(lf.p,Math.max(lf.acc,50));map.flyTo({center:ll(lf.p),zoom:Math.max(map.getZoom(),16)})}
+  try{navigator.geolocation.getCurrentPosition(ps=>{if(!gFix||Date.now()-gFix.t>20000)onFix(ps)},()=>{},{enableHighAccuracy:false,maximumAge:60000,timeout:6000})}catch(e){}
 }
 function getFix(maxAge=60000){return new Promise(res=>{
   if(gFix&&gW!=null&&Date.now()-gFix.t<maxAge)return res(gFix);if(!geoOK)return res(null);
-  gWait.push(res);gLive=true;$('bme')?.setAttribute('aria-pressed','true');geoWatch();
+  gWait.push(res);gLive=true;if(!gMode)setMode(1);geoWatch();wakeSync();
   setTimeout(()=>{const i=gWait.indexOf(res);if(i>=0){gWait.splice(i,1);res(null)}},20000)})}
 function locBtn(){
-  if(!gLive||gW==null){gLive=true;$('bme').setAttribute('aria-pressed','true');
-    if(gFix&&Date.now()-gFix.t<30000&&inBud(gFix.p)){setMe(gFix.p,true);map.flyTo({center:ll(gFix.p),zoom:Math.max(map.getZoom(),16.5)})}else gFly=true;
-    geoWatch();return}
-  if(gFix&&inBud(gFix.p)){const c=map.getCenter();if(hav([c.lat,c.lng],gFix.p)>30){map.flyTo({center:ll(gFix.p),zoom:Math.max(map.getZoom(),16.5)});return}}
-  gLive=false;geoStop();
+  cmpStart();
+  if(!gLive||gW==null){gLive=true;setMode(2);geoWatch();fastStart();wakeSync();
+    if(!map._locHook){map._locHook=1;const brk=e=>{if(e.originalEvent&&gMode>=2&&!NAV)setMode(1)};map.on('dragstart',brk);map.on('rotatestart',brk)}return}
+  if(gMode===1){setMode(2);if(gFix&&inBud(gFix.p))map.easeTo({center:ll(gFix.p),zoom:Math.max(map.getZoom(),16.5),duration:600});return}
+  if(gMode===2){setMode(3);if(hdg!=null)map.easeTo({bearing:hdg,...(gFix&&inBud(gFix.p)?{center:ll(gFix.p)}:{}),duration:400});else toast('מצב מצפן: המפה תסתובב לפי הכיוון שלכם. אם אין מצפן, הכיוון יחושב כשתתחילו ללכת.');return}
+  setMode(0);gLive=false;map.easeTo({bearing:0,duration:400});geoStop();
 }
+/* recovery: phones pause GPS in the background or after a while; restart it */
+setInterval(()=>{if((gLive||NAV)&&gW!=null&&Date.now()-gLastT>25000&&Date.now()-gDog>25000){gDog=Date.now();geoRestart()}chip()},5000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&(gLive||NAV)&&gW!=null){geoRestart();gDog=Date.now()}wakeSync()});
 class LocCtl{onAdd(){const d=document.createElement('div');d.className='maplibregl-ctrl maplibregl-ctrl-group';
-  d.innerHTML='<button type="button" id="bme" title="המיקום שלי" aria-label="המיקום שלי" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>';
-  d.firstChild.addEventListener('click',locBtn);return d}onRemove(){}}
+  d.innerHTML='<button type="button" id="bme" title="המיקום שלי" aria-label="המיקום שלי" aria-pressed="false" data-mode="0"><svg class="i-loc" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle class="ring" cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><svg class="i-cmp" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4.5l3 7.5h-6z" fill="#e53935"/><path d="M12 19.5l-3-7.5h6z" fill="currentColor"/></svg></button>';
+  d.firstChild.addEventListener('click',locBtn);
+  const c=document.createElement('button');c.type='button';c.id='gchip';c.hidden=true;c.addEventListener('click',()=>geoHelp(gFix&&gFix.acc>60?'weak':''));map.getContainer().appendChild(c);
+  if(IAB){const n=document.createElement('div');n.id='iab';n.innerHTML='<span>כדי שה־GPS יעבוד מדויק, פתחו את האתר בספארי או בכרום</span><button type="button">העתק קישור</button>';
+    n.querySelector('button').addEventListener('click',()=>{navigator.clipboard?.writeText(GPSURL||location.href).then(()=>toast('הקישור הועתק. הדביקו אותו בספארי או בכרום.'),()=>geoHelp('iab'))});map.getContainer().appendChild(n)}
+  return d}onRemove(){}}
 
 /* ---------- cloud save: every change is also kept in the site's GitHub repository (branch "data", file data/mine.json) ---------- */
 const CAPI='https://api.github.com/repos/iakov786/budapest-map/contents/data/mine.json',CBR='data',SYNC=Object.keys(SYNCK);
