@@ -207,7 +207,30 @@ footer{padding:16px;font-size:13px;color:var(--mute)}
 .cdgo{flex:1;text-align:center;font:800 clamp(24px,7vw,36px)/1.2 Rubik,sans-serif;text-shadow:0 0 22px #ff3d8b99;padding:8px 0}
 .cdsub{font-size:13px;color:#ffffffc7}
 @media (min-width:900px){#cd{max-width:720px}}
-#tripdlg label{display:block;font-weight:500;margin-top:6px}
+#flt{margin:0 0 10px;background:#ffffff14;border:1px solid #ffffff2e;border-radius:16px;color:#fff}
+@media (min-width:900px){#flt{max-width:720px}}
+#flt>summary{list-style:none;cursor:pointer;padding:10px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;min-height:44px;font-size:14px}
+#flt>summary::-webkit-details-marker{display:none}
+#flt>summary b{font-size:15px}
+#flt>summary .fs{opacity:.92}
+#flt>summary::after{content:'▾';margin-inline-start:auto;transition:transform .2s}
+#flt[open]>summary::after{transform:rotate(180deg)}
+.fbody{padding:2px 14px 12px;display:grid;gap:10px}
+@media (min-width:700px){.fbody{grid-template-columns:1fr 1fr}}
+.fleg{background:#00000024;border-radius:12px;padding:10px 12px}
+.fleg h3{margin:0 0 6px;font-size:15px;color:#ffd166}
+.fstep{display:grid;grid-template-columns:52px 1fr;gap:8px;padding:4px 0;font-size:14px;line-height:1.35}
+.fstep>b{font-variant-numeric:tabular-nums;font-size:15px}
+.fstep.key{font-weight:700}
+.fstep.key>b{color:#ffd166}
+.fstep small{display:block;opacity:.8;font-size:12.5px;font-weight:400}
+.fedit{grid-column:1/-1;justify-self:start;background:#fff;color:var(--emd);border:0;border-radius:10px;padding:9px 14px;min-height:42px;font:inherit;font-weight:600;cursor:pointer}
+#fltdlg label{display:block;font-weight:500;margin-top:4px;font-size:14px}
+#fltdlg fieldset{border:1px solid var(--line);border-radius:12px;padding:6px 12px 8px;margin:10px 0}
+#fltdlg legend{font-weight:700;padding:0 6px}
+#fltdlg select{width:100%;font-size:16px;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin:6px 0}
+#fltdlg input{margin:6px 0}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
 @media (prefers-reduced-motion:reduce){#cd::before,#cd::after,.cdnum b.tick{animation:none}}
 .ctag{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px;margin-top:4px}
 .dchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
@@ -260,10 +283,11 @@ dialog .crow1 input{margin:4px 0;padding:9px}
 <header><div class="wrap">
   <h1>בודפשט · המפה שלנו</h1>
   <section id="cd" aria-label="ספירה לאחור לטיסה">
-    <div class="cdtop"><span class="cdk"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>טסים לבודפשט</span><button type="button" id="cdedit">שינוי תאריך</button></div>
+    <div class="cdtop"><span class="cdk"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>טסים לבודפשט</span><button type="button" id="cdedit">✏️ שינוי זמנים</button></div>
     <div class="cdnum" id="cdnum"></div>
     <div class="cdsub" id="cdsub"></div>
   </section>
+  <details id="flt"><summary id="fsum"></summary><div class="fbody" id="fbody"></div></details>
   <div class="hotel">
     <b><span id="hico"></span><span id="hname">המלון</span></b>
     <span id="haddr"></span>
@@ -394,16 +418,36 @@ dialog .crow1 input{margin:4px 0;padding:9px}
     </div>
   </form>
 </dialog>
-<dialog id="tripdlg">
+<dialog id="fltdlg" class="wide">
   <form method="dialog">
-    <h2>מתי טסים?</h2>
-    <p class="meta">תאריך ושעת ההמראה מישראל, לפי שעון ישראל. השינוי נשמר לשניכם.</p>
-    <label>תאריך<input type="date" id="tdate"></label>
-    <label>שעת המראה<input type="time" id="ttime"></label>
-    <div class="warn" id="terr"></div>
+    <h2>טיסות והגעה לשדה</h2>
+    <p class="meta">השינויים נשמרים לשניכם. שעות בישראל לפי שעון ישראל, ובבודפשט לפי שעון בודפשט (שעה פחות).</p>
+    <fieldset><legend>🛫 הלוך</legend>
+      <div class="fgrid">
+        <label>תאריך<input type="date" id="f_od"></label>
+        <label>המראה מנתב"ג<input type="time" id="f_ot"></label>
+        <label>נחיתה בבודפשט<input type="time" id="f_oa"></label>
+        <label>להגיע לנתב"ג לפני<select id="f_ol"></select></label>
+      </div>
+      <div class="fgrid">
+        <label>איך מגיעים לנתב"ג<select id="f_om"></select></label>
+        <label>נסיעה לנתב"ג (דקות)<input type="number" id="f_ox" inputmode="numeric" min="0" max="300" placeholder="לא חובה"></label>
+      </div>
+      <label>מהשדה בבודפשט למלון<select id="f_bm"></select></label>
+    </fieldset>
+    <fieldset><legend>🛬 חזור</legend>
+      <div class="fgrid">
+        <label>תאריך<input type="date" id="f_rd"></label>
+        <label>המראה מבודפשט<input type="time" id="f_rt"></label>
+        <label>נחיתה בישראל<input type="time" id="f_ra" placeholder="לא חובה"></label>
+        <label>להגיע לשדה לפני<select id="f_rl"></select></label>
+      </div>
+      <label>מהמלון לשדה בבודפשט<select id="f_rm"></select></label>
+    </fieldset>
+    <div class="warn" id="ferr"></div>
     <div class="row">
-      <button class="btn" id="tsave" type="button">שמור</button>
-      <button class="btn lt" id="treset" type="button" style="border:1px solid var(--line)">חזרה ל־14.1.2027, 07:20</button>
+      <button class="btn" id="fsave" type="button">שמור</button>
+      <button class="btn lt" id="freset" type="button" style="border:1px solid var(--line)">חזרה לזמנים המקוריים</button>
       <button class="btn lt" type="submit" value="cancel" style="border:1px solid var(--line)">ביטול</button>
     </div>
   </form>
@@ -523,9 +567,9 @@ const COL={s:'#2f6fd6',f:'#e0663a',o:'#8a55c9',v:'#c98a00'};
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
-const SYNCK={'bp-saved':1,'bp-hidden':1,'bp-done':1,'bp-loc':1,'bp-hotel':1,'bp-cats':1,'bp-pcat':1,'bp-icon':1,'bp-trip':1,'bp-plan':1};
+const SYNCK={'bp-saved':1,'bp-hidden':1,'bp-done':1,'bp-loc':1,'bp-hotel':1,'bp-cats':1,'bp-pcat':1,'bp-icon':1,'bp-trip':1,'bp-plan':1,'bp-flt':1};
 const sv=(k,v)=>{try{if(SYNCK[k])stamp(k,v);localStorage.setItem(k,JSON.stringify(v));if(SYNCK[k]){cLater();waLater()}}catch(e){}};
-let hotel=ld('bp-hotel',null)||HOTEL0||CITY0, over=ld('bp-loc',{}), done=ld('bp-done',{}), hidden=ld('bp-hidden',{}), cats=ld('bp-cats',{}), pcat=ld('bp-pcat',{}), uicon=ld('bp-icon',{}), trip=ld('bp-trip',null), plan=ld('bp-plan',{}), pickPt=false, lastDel=null, filt='all', sel=null, map=null, marks={}, hmark=null, pmark=null, popup=null;
+let hotel=ld('bp-hotel',null)||HOTEL0||CITY0, over=ld('bp-loc',{}), done=ld('bp-done',{}), hidden=ld('bp-hidden',{}), cats=ld('bp-cats',{}), pcat=ld('bp-pcat',{}), uicon=ld('bp-icon',{}), trip=ld('bp-trip',null), plan=ld('bp-plan',{}), flt=ld('bp-flt',{}), pickPt=false, lastDel=null, filt='all', sel=null, map=null, marks={}, hmark=null, pmark=null, popup=null;
 const pos=x=>over[x.id]||x.p;
 
 function parse(s){
@@ -700,10 +744,52 @@ function cdTick(full){const box=$('cd'),num=$('cdnum');if(!box)return;const T=tz
   V.forEach((v,i)=>{const b=num.querySelector(`[data-i="${i}"]`),t=i?String(v).padStart(2,'0'):String(v),l=num.querySelector(`[data-l="${i}"]`),lt=L[i][v===1?0:1];
     if(b.textContent!==t){b.textContent=t;b.classList.remove('tick');void b.offsetWidth;b.classList.add('tick')}if(l.textContent!==lt)l.textContent=lt});
   box.setAttribute('aria-label',`עוד ${V[0]} ימים, ${V[1]} שעות ו־${V[2]} דקות לטיסה לבודפשט`)}
-$('cdedit').addEventListener('click',()=>{const [a,b]=tripT().split('T');$('tdate').value=a;$('ttime').value=b;$('terr').textContent='';dlgOpen('tripdlg')});
-$('tsave').addEventListener('click',()=>{const a=$('tdate').value,b=$('ttime').value||'07:20';if(!/^\d{4}-\d\d-\d\d$/.test(a)){$('terr').textContent='בחרו תאריך';return}
-  trip={t:a+'T'+b};sv('bp-trip',trip);cdTick(true);$('tripdlg').close()});
-$('treset').addEventListener('click',()=>{trip={};sv('bp-trip',trip);cdTick(true);$('tripdlg').close()});
+/* ---------- flights + getting to the airports ---------- */
+const FDEF={oa:'10:00',ol:'180',om:'taxi',ox:'',bm:'taxi',rd:'2027-01-17',rt:'20:00',ra:'',rl:'180',rm:'taxi'};
+const FF=()=>({...FDEF,...flt});
+const TLVM={taxi:['🚕','מונית'],car:['🚗','רכב / מישהו מקפיץ'],train:['🚆','רכבת'],other:['🧳','אחר']};
+const BUDM={taxi:['🚕','מונית רשמית (Főtaxi)',35],bolt:['📱','Bolt (אפליקציה)',35],bus:['🚌','אוטובוס 100E',50],transfer:['🚐','הסעה מוזמנת',35]};
+const LEADS=[['120','שעתיים'],['150','שעתיים וחצי'],['180','3 שעות'],['210','3 וחצי שעות']];
+const hm=t=>{const m=String(t||'').match(/^(\d\d):(\d\d)$/);return m?+m[1]*60+ +m[2]:null};
+const mh=v=>{v=((v%1440)+1440)%1440;return String(Math.floor(v/60)).padStart(2,'0')+':'+String(v%60).padStart(2,'0')};
+const r5=v=>Math.floor(v/5)*5;
+const dHe=d=>{const m=String(d||'').match(/^(\d{4})-(\d\d)-(\d\d)$/);if(!m)return '';const t=new Date(Date.UTC(+m[1],m[2]-1,+m[3]));
+  return new Intl.DateTimeFormat('he-IL',{timeZone:'UTC',weekday:'long'}).format(t)+' '+(+m[3])+'.'+(+m[2])};
+const leadTxt=v=>(LEADS.find(l=>l[0]===String(v))||[0,Math.round(v/60*10)/10+' שעות'])[1];
+function fltSteps(){const f=FF(),[od,ot]=tripT().split('T'),dep=hm(ot),arr=hm(f.oa),rdep=hm(f.rt),ol=+f.ol||180,rl=+f.rl||180;
+  const tm=TLVM[f.om]||TLVM.taxi,bm=BUDM[f.bm]||BUDM.taxi,rm=BUDM[f.rm]||BUDM.taxi,O=[],R=[];
+  const st=(t,txt,sub,key)=>({t,txt,sub,key});
+  if(dep!=null){const at=dep-ol;
+    if(+f.ox>0)O.push(st(mh(r5(at-(+f.ox))),`${tm[0]} יוצאים מהבית (${tm[1]})`,`נסיעה של כ־${+f.ox} דק' לנתב"ג`,true));
+    O.push(st(mh(at),`${+f.ox>0?'בנתב"ג':tm[0]+' להיות בנתב"ג'}`,`${leadTxt(ol)} לפני ההמראה${+f.ox>0?'':' · מגיעים ב'+tm[1]}${f.om==='train'?' · לבדוק שיש רכבת בשעה הזו':''}`,!(+f.ox>0)));
+    O.push(st(mh(dep),'🛫 המראה מנתב"ג','שעון ישראל'))}
+  if(arr!=null){O.push(st(mh(arr),'🛬 נחיתה בבודפשט','שעון בודפשט'));
+    const hot=arr+30+bm[2];
+    O.push(st(mh(arr+30),`${bm[0]} ${bm[1]} למלון`,f.bm==='taxi'?'דוכן Főtaxi ביציאה מטרמינל 2. מונה, בערך ⁦11,000–13,000⁩ פורינט (⁦30–35⁩ אירו)':f.bm==='bolt'?'המחיר מוצג באפליקציה לפני ההזמנה. נקודת האיסוף מסומנת באפליקציה':f.bm==='bus'?'עד Deák Ferenc tér ומשם 6 דק\' הליכה. כרטיס רגיל לא תקף ב־100E, קונים כרטיס מיוחד במכונה או ב־BudapestGO':'לפי מה שהוזמן'));
+    O.push(st('~'+mh(r5(hot+4)),'🏨 במלון','בערך, תלוי בתור בדרכונים ובמזוודות',true))}
+  if(rdep!=null){const at=rdep-rl,lv=r5(at-rm[2]-15);
+    R.push(st(mh(lv),`${rm[0]} יוצאים מהמלון · ${rm[1]}`,f.rm==='taxi'?'מזמינים מראש דרך הקבלה במלון. נסיעה של כ־35 דק\' ועוד מרווח':f.rm==='bolt'?'מזמינים באפליקציה כ־10 דק\' לפני. נסיעה של כ־35 דק\'':f.rm==='bus'?'6 דק\' הליכה ל־Deák Ferenc tér ומשם כ־40 דק\' באוטובוס':'לפי מה שהוזמן',true));
+    R.push(st(mh(at),'🛄 בשדה בבודפשט',leadTxt(rl)+' לפני ההמראה'));
+    R.push(st(mh(rdep),'🛫 המראה מבודפשט','שעון בודפשט'))}
+  if(hm(f.ra)!=null)R.push(st(mh(hm(f.ra)),'🛬 נחיתה בישראל','שעון ישראל'));
+  return {f,od,ot,O,R,lv:rdep!=null?mh(r5(rdep-rl-rm[2]-15)):'',rm}}
+function fltRender(){const S=fltSteps(),f=S.f,row=x=>`<div class="fstep${x.key?' key':''}"><b>${esc(x.t)}</b><div>${esc(x.txt)}${x.sub?`<small>${esc(x.sub)}</small>`:''}</div></div>`;
+  $('fsum').innerHTML=`<b>✈️ הטיסות שלנו</b><span class="fs">הלוך ${esc(dHe(S.od))} ${esc(S.ot||'')}</span><span class="fs">חזור ${esc(dHe(f.rd))} ${esc(f.rt)}</span>${S.lv?`<span class="fs">${S.rm[0]} מהמלון ב־${S.lv}</span>`:''}`;
+  $('fbody').innerHTML=`<div class="fleg"><h3>הלוך · ${esc(dHe(S.od))}</h3>${S.O.map(row).join('')}</div><div class="fleg"><h3>חזור · ${esc(dHe(f.rd))}</h3>${S.R.map(row).join('')}</div><button type="button" class="fedit" id="fedit">✏️ שינוי זמנים ודרך הגעה</button>`}
+const fillSel=(id,opts,v)=>{$(id).innerHTML=opts.map(([k,l])=>`<option value="${k}"${String(k)===String(v)?' selected':''}>${esc(l)}</option>`).join('')};
+function fltOpen(){const f=FF(),[od,ot]=tripT().split('T');$('f_od').value=od;$('f_ot').value=ot;$('f_oa').value=f.oa;$('f_ox').value=f.ox;$('f_rd').value=f.rd;$('f_rt').value=f.rt;$('f_ra').value=f.ra;
+  fillSel('f_ol',LEADS,f.ol);fillSel('f_rl',LEADS,f.rl);fillSel('f_om',Object.entries(TLVM).map(([k,v])=>[k,v[0]+' '+v[1]]),f.om);
+  const bo=Object.entries(BUDM).map(([k,v])=>[k,v[0]+' '+v[1]]);fillSel('f_bm',bo,f.bm);fillSel('f_rm',bo,f.rm);$('ferr').textContent='';dlgOpen('fltdlg')}
+$('cdedit').addEventListener('click',fltOpen);
+$('fbody').addEventListener('click',e=>{if(e.target.closest('#fedit'))fltOpen()});
+$('fsave').addEventListener('click',()=>{const od=$('f_od').value,ot=$('f_ot').value,rd=$('f_rd').value;
+  if(!/^\d{4}-\d\d-\d\d$/.test(od)||!/^\d{4}-\d\d-\d\d$/.test(rd)){$('ferr').textContent='בחרו תאריך להלוך ולחזור';return}
+  if(rd<od){$('ferr').textContent='תאריך החזור לפני ההלוך';return}
+  const T=od+'T'+(ot||'07:20');trip=T===TRIP0?{}:{t:T};sv('bp-trip',trip);
+  const n={oa:$('f_oa').value,ol:$('f_ol').value,om:$('f_om').value,ox:String(Math.max(0,Math.min(300,parseInt($('f_ox').value)||0))||''),bm:$('f_bm').value,rd,rt:$('f_rt').value,ra:$('f_ra').value,rl:$('f_rl').value,rm:$('f_rm').value};
+  flt={};for(const k of Object.keys(n))if(n[k]!==FDEF[k])flt[k]=n[k];sv('bp-flt',flt);cdTick(true);fltRender();$('fltdlg').close();toast('הזמנים נשמרו')});
+$('freset').addEventListener('click',()=>{trip={};sv('bp-trip',trip);flt={};sv('bp-flt',flt);cdTick(true);fltRender();$('fltdlg').close();toast('חזרנו לזמנים המקוריים')});
+fltRender();
 cdTick(true);setInterval(cdTick,1000);
 
 /* ---------- map ---------- */
@@ -1324,7 +1410,7 @@ function mergeDoc(A,B){const o={v:1,data:{},meta:{}};
 function applyDoc(m){
   if(canon(m)===canon(localDoc()))return;
   for(const k of SYNC)localStorage.setItem(k,JSON.stringify(fromMap(k,m.data[k],m.meta[k]||{})));localStorage.setItem('bp-meta',JSON.stringify(m.meta));
-  hidden=ld('bp-hidden',{});done=ld('bp-done',{});over=ld('bp-loc',{});cats=ld('bp-cats',{});pcat=ld('bp-pcat',{});uicon=ld('bp-icon',{});trip=ld('bp-trip',null);plan=ld('bp-plan',{});cdTick(true);hotel=ld('bp-hotel',null)||HOTEL0||CITY0;hdr();setHotel();render();
+  hidden=ld('bp-hidden',{});done=ld('bp-done',{});over=ld('bp-loc',{});cats=ld('bp-cats',{});pcat=ld('bp-pcat',{});uicon=ld('bp-icon',{});trip=ld('bp-trip',null);plan=ld('bp-plan',{});flt=ld('bp-flt',{});cdTick(true);fltRender();hotel=ld('bp-hotel',null)||HOTEL0||CITY0;hdr();setHotel();render();
 }
 function b64e(s){const u=new TextEncoder().encode(s);let r='';for(let i=0;i<u.length;i+=0x8000)r+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(r)}
 function b64d(s){const b=atob(s.replace(/\s/g,'')),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new TextDecoder().decode(u)}
